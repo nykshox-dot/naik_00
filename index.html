@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="es" data-skin="matrix">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAIK.OS Portafolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Share+Tech+Mono&family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobrio, preciso, de autor; un portafolio que se usa como sistema operativo
+   IDEA: un Macintosh de 1991 rediseñado por un estudio suizo: retícula, filetes de 1px, firma gigante, marcas de corte
+   PICTURE: el escritorio: firma NAIK en pixel enorme abajo, fila de carpetas arriba, utilidades a la derecha; ventanas como pliegos
+   COLOUR and TYPE: dos tintas por skin (verde, naranjo, papel, tinta, Game Boy); Silkscreen para rótulos, Share Tech Mono para texto
+   LAYOUT: retícula de 24px, márgenes amplios, ventanas en dos columnas (medio | ficha) que se apilan cuando son angostas */
+:root{color-scheme:dark;--px:'Silkscreen','DotGothic16',monospace;--tx:'Share Tech Mono','DotGothic16',ui-monospace,monospace;
+ --bg:#000;--ink:#c9f7d3;--g:#00ff41;--g2:#00a832;--dim:#4f8f5e;--line:#133d21;--win:#000;--win2:#04100a;--on:#000}
+[data-skin=ambar]{--ink:#ffe2bf;--g:#ff9a1f;--g2:#b86400;--dim:#9a7044;--line:#3a2409;--win2:#0d0700}
+[data-skin=papel]{color-scheme:light;--bg:#fff;--ink:#111;--g:#000;--g2:#444;--dim:#767676;--line:#d6d6d6;--win:#fff;--win2:#f6f6f6;--on:#fff}
+[data-skin=tinta]{--ink:#e6e6e6;--g:#fff;--g2:#8a8a8a;--dim:#7a7a7a;--line:#262626;--win2:#0a0a0a}
+[data-skin=gameboy]{color-scheme:light;--bg:#9bbc0f;--ink:#0f380f;--g:#0f380f;--g2:#306230;--dim:#306230;--line:#7f9e0d;--win:#9bbc0f;--win2:#8bac0f;--on:#9bbc0f}
+:root{--icf:var(--bg);--ico:var(--g)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--tx);overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:1px dashed var(--g);outline-offset:2px}
+/* escritorio */
+#desk{position:fixed;inset:0;overflow:hidden;background:var(--bg)}
+#desk.ret{background:radial-gradient(circle,var(--line) 1px,transparent 1.4px) 12px 40px/24px 24px,var(--bg)}
+#rain{position:absolute;inset:0;width:100%;height:100%;opacity:.08;pointer-events:none}
+.sig{position:absolute;left:40px;bottom:36px;display:flex;align-items:flex-end;gap:28px;pointer-events:none}
+.sig .big{font:clamp(72px,14vw,200px)/.74 var(--px);color:var(--g);letter-spacing:-.03em}
+.sig .sm{font:13px/1.7 var(--tx);color:var(--dim);border-left:1px solid var(--g2);padding-left:14px}
+.sig .sm b{display:block;font:12px var(--px);color:var(--g);font-weight:400}
+.cm{position:absolute;width:16px;height:16px;border:0 solid var(--g2);pointer-events:none}
+.cm.a{top:40px;left:12px;border-width:1px 0 0 1px}.cm.b{top:40px;right:12px;border-width:1px 1px 0 0}.cm.c{bottom:12px;left:12px;border-width:0 0 1px 1px}.cm.d{bottom:12px;right:12px;border-width:0 1px 1px 0}
+/* barra de menú */
+#bar{position:fixed;top:0;left:0;right:0;height:28px;background:var(--bg);color:var(--g);display:flex;align-items:center;padding:0 8px;z-index:9000;border-bottom:1px solid var(--g2);font:12px var(--px)}
+#bar>button{background:none;border:0;padding:0 10px;height:27px;font:12px var(--px);white-space:nowrap}
+#bar>button:hover,#bar>button[aria-expanded=true]{background:var(--g);color:var(--on)}
+#bar .r{margin-left:auto;display:flex;align-items:center;gap:4px}
+#bar .r button{background:none;border:0;height:27px;padding:0 10px;font:12px var(--px);color:var(--g)}
+#bar .r button:hover{background:var(--g);color:var(--on)}
+#clock{padding:0 8px;font:12px var(--px);white-space:nowrap}
+.drop{position:fixed;top:28px;background:var(--win);color:var(--ink);border:1px solid var(--g2);z-index:9001;min-width:230px;display:none;padding:4px 0}
+.drop.on{display:block}
+.drop button{display:flex;justify-content:space-between;gap:20px;width:100%;text-align:left;background:none;border:0;padding:7px 16px;font:14px var(--tx)}
+.drop button:hover:not(:disabled){background:var(--g);color:var(--on)}
+.drop button:disabled{color:var(--dim);opacity:.6;cursor:default}
+.drop kbd{font:12px var(--tx);opacity:.7}
+.drop hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+/* íconos */
+#icons{position:absolute;inset:28px 0 0;pointer-events:none;z-index:1}
+#icons .ico{position:absolute;pointer-events:auto}
+.ico{width:96px;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:8px 2px;text-align:center;touch-action:none}
+.ico svg{width:40px;height:34px;image-rendering:pixelated}
+.ico span{font:13px/1.25 var(--tx);padding:1px 5px;background:var(--bg);color:var(--ink)}
+.ico.sel span{background:var(--g);color:var(--on)}
+.ico.sel svg{--icf:var(--g);--ico:var(--g)}
+#trashIco{position:absolute;right:24px;bottom:28px;z-index:1}
+.marq{position:absolute;border:1px dashed var(--g);background:color-mix(in srgb,var(--g) 6%,transparent);z-index:2;pointer-events:none}
+/* ventanas */
+.win{position:absolute;background:var(--win);border:1px solid var(--g2);display:flex;flex-direction:column;max-width:calc(100vw - 8px);max-height:calc(100vh - var(--top,40px) - 12px);animation:pop .12s steps(3)}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.win.front{border-color:var(--g);box-shadow:8px 8px 0 -1px var(--bg),8px 8px 0 0 var(--g2)}
+.tb{height:30px;flex:none;display:flex;align-items:center;gap:10px;padding:0 8px;cursor:grab;touch-action:none;border-bottom:1px solid var(--line);background:var(--win)}
+.tb .t{flex:1;font:12px/30px var(--px);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.front .tb .t{color:var(--g)}
+.tb button{width:12px;height:12px;flex:none;border:1px solid var(--dim);background:var(--win);padding:0;position:relative}
+.front .tb button{border-color:var(--g)}
+.tb button:hover{background:var(--g)}
+.tb .s::after{content:"";position:absolute;left:1px;right:1px;top:4px;border-top:1px solid var(--g)}
+.tb .z::after{content:"";position:absolute;inset:2px;border:1px solid var(--g)}
+.wb{flex:1;overflow:auto;padding:20px;user-select:text;-webkit-user-select:text;scrollbar-color:var(--g2) var(--win);container-type:inline-size}
+.win.shade .wb,.win.shade .st{display:none}
+.st{flex:none;border-top:1px solid var(--line);padding:4px 12px;font:11px/1.6 var(--px);color:var(--dim);display:flex;justify-content:space-between}
+.win.buzz{animation:buzz .5s steps(10)}
+@keyframes buzz{20%{translate:-8px 4px}40%{translate:7px -5px}60%{translate:-6px -3px}80%{translate:5px 5px}}
+/* tipografía de ventana */
+h2{font:18px/1.3 var(--px);margin:0 0 8px;color:var(--g);font-weight:400}
+h3{font:11px var(--px);margin:0 0 10px;color:var(--dim);font-weight:400}
+p{margin:0 0 12px;max-width:62ch}
+.note{color:var(--dim);font-size:13px}
+.lbl{font:11px var(--px);color:var(--dim)}
+/* carpeta */
+.fh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.fh p{margin:0;color:var(--dim)}
+.fh .n{font:28px/1 var(--px);color:var(--g)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:20px 16px}
+.card{display:flex;flex-direction:column;gap:8px;background:none;border:0;padding:0;text-align:left}
+.card .th{position:relative;border:1px solid var(--line);aspect-ratio:4/3;overflow:hidden}
+.card .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .th canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.card .tag{position:absolute;left:0;top:0;font:10px/1 var(--px);background:var(--g);color:var(--on);padding:4px 6px}
+.card:hover .th,.card.sel .th{border-color:var(--g)}
+.card b{font:12px/1.35 var(--px);color:var(--g);font-weight:400}
+.card small{font:13px var(--tx);color:var(--dim);margin-top:-6px}
+.list{width:100%;border-collapse:collapse}
+.list th{font:11px var(--px);color:var(--dim);text-align:left;border-bottom:1px solid var(--g2);padding:6px 8px;font-weight:400}
+.list td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.list td:last-child{text-align:right}
+.list tr.li{cursor:pointer}
+.list tr.li:hover td,.list tr.li.sel td{background:var(--g);color:var(--on)}
+/* medio + ficha */
+.scr{position:relative;background:var(--bg);border:1px solid var(--line);aspect-ratio:16/9}
+.scr canvas,.scr video,.scr img{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;object-fit:contain;background:var(--bg)}
+.scr [hidden]{display:none!important}
+.scr .arr{position:absolute;top:50%;translate:0 -50%;z-index:2;width:40px;height:40px;border:1px solid var(--g2);background:var(--win);color:var(--g);font:12px var(--px)}
+.scr .arr:hover{background:var(--g);color:var(--on)}
+.scr .arr.l{left:10px}.scr .arr.r{right:10px}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;margin-top:20px}
+@container (max-width:560px){.cols{grid-template-columns:minmax(0,1fr);gap:20px}}
+.meta{display:grid;grid-template-columns:auto 1fr;margin:14px 0 0;border-top:1px solid var(--line)}
+.meta dt,.meta dd{margin:0;padding:7px 0;border-bottom:1px solid var(--line)}
+.meta dt{font:11px/1.9 var(--px);color:var(--dim);padding-right:18px}
+.prompt{border-left:1px solid var(--g);padding:2px 0 2px 14px;font-size:14px;color:var(--ink);white-space:pre-wrap;margin-bottom:16px}
+.strip{display:flex;gap:16px;align-items:center;margin-top:12px}
+.strip .cnt{font:12px var(--px);color:var(--g);flex:none;width:52px}
+.thumbs{position:relative;display:flex;gap:8px;overflow-x:auto;padding:2px;scroll-snap-type:x mandatory}
+.thumbs button{flex:none;width:76px;border:1px solid var(--line);background:var(--win);padding:0;scroll-snap-align:start;opacity:.55}
+.thumbs button.on{border-color:var(--g);opacity:1}
+.thumbs button{position:relative}.thumbs .vt{position:absolute;left:4px;bottom:3px;font:10px var(--px);color:#fff;text-shadow:0 0 3px #000}
+.thumbs canvas,.thumbs img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+/* controles */
+.btn{background:transparent;border:1px solid var(--g2);padding:6px 12px;min-height:36px;font:11px var(--px);color:var(--g)}
+.btn:hover,.btn.on{background:var(--g);color:var(--on);border-color:var(--g)}
+.btn:active{transform:translate(1px,1px)}
+.ctl{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.ctl .grp{display:flex}.ctl .grp .btn+.btn{border-left:0}
+.ctl .sp{flex:1}
+.pb{height:6px;background:var(--line);position:relative;margin-top:12px}
+.pb i{position:absolute;inset:0 auto 0 0;background:var(--g)}
+.seek{cursor:pointer;height:6px;padding:0;border:0;display:block;width:100%}
+.seek::before{content:"";position:absolute;inset:-8px 0}
+.time{font:11px var(--px);white-space:nowrap;color:var(--dim)}
+.pl{list-style:none;margin:0 0 14px;padding:0;position:relative;max-height:240px;overflow:auto;border-top:1px solid var(--g2)}
+.pl button{display:flex;gap:12px;align-items:baseline;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 4px;text-align:left;font:14px var(--tx)}
+.pl button:hover{background:var(--win2)}
+.pl li.on button{background:var(--g);color:var(--on)}
+.pl .n{width:2em;flex:none;font:10px var(--px);opacity:.7}
+.pl .d{margin-left:auto;flex:none;font:12px var(--tx);opacity:.8}
+.seq{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin:14px 0}
+.seq b{aspect-ratio:1;border:1px solid var(--line);background:var(--win);cursor:pointer;min-height:14px}
+.seq b.on{background:var(--g);border-color:var(--g)}
+.seq b.ph{border-color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:11px var(--px)}
+input[type=range]{accent-color:var(--g);width:140px}
+/* panel de control */
+.skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-bottom:22px}
+.sk{border:1px solid var(--line);background:var(--win);padding:8px;text-align:left;font:10px/1.4 var(--px);color:var(--ink)}
+.sk i{display:block;height:42px;margin-bottom:8px;position:relative}
+.sk i::after{content:"";position:absolute;left:8px;bottom:8px;width:28px;height:12px;background:var(--a)}
+.sk[aria-pressed=true]{border-color:var(--g);outline:1px solid var(--g)}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.seg{display:flex}.seg .btn{min-height:32px;padding:4px 10px}.seg .btn+.btn{border-left:0}
+/* messenger */
+.msn .wb{padding:0;display:flex;flex-direction:column}
+.mh{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.mh svg{width:34px;height:38px;flex:none}
+.mh b{font:12px var(--px);color:var(--g);display:block;font-weight:400}
+.mh small{color:var(--dim);font-size:13px}
+.dot{display:inline-block;width:7px;height:7px;background:var(--g);margin-right:6px}
+.log{flex:1;min-height:240px;max-height:46vh;overflow:auto;padding:16px;font-size:14px}
+.m{margin-bottom:12px}
+.m .who{color:var(--dim);font-size:12px}
+.m .tx{padding-left:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.bot .tx{color:var(--g)}
+.typing{color:var(--dim);font-size:12px;padding:0 16px 6px;height:20px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px}
+.chips .btn{min-height:28px;padding:3px 8px;font-size:10px}
+.mi{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}
+.mi textarea{flex:1;resize:none;height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--g2);font:16px var(--tx);padding:6px 8px}
+/* avisos */
+.toast{position:fixed;right:24px;top:44px;width:250px;background:var(--win);border:1px solid var(--g);z-index:9200;padding:12px 14px;display:flex;gap:12px;align-items:center;cursor:pointer;animation:up .25s steps(4);font-size:13px}
+.toast svg{width:28px;height:24px;flex:none}
+.toast b{font:11px var(--px);color:var(--g);display:block;font-weight:400}
+@keyframes up{from{transform:translateY(-12px);opacity:0}}
+.dlg{position:fixed;inset:0;z-index:9300;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 50%,transparent)}
+.dlg>div{background:var(--win);border:1px solid var(--g);box-shadow:8px 8px 0 -1px var(--bg),8px 8px 0 0 var(--g2);padding:24px;max-width:340px;display:flex;flex-direction:column;gap:14px}
+.dlg .btn{align-self:flex-end}
+#off,#boot{position:fixed;inset:0;z-index:9999;background:var(--bg);display:grid;place-content:center;justify-items:start;gap:14px;cursor:pointer}
+#boot .bn{font:64px/.8 var(--px);color:var(--g)}
+#off p,#boot p{font:11px/1.8 var(--px);color:var(--dim);margin:0}
+#boot .lb{width:220px;height:2px;background:var(--line)}
+#boot .lb i{display:block;height:100%;width:0;background:var(--g);animation:load 1.3s steps(16) forwards}
+@keyframes load{to{width:100%}}
+.win.gl .wb{animation:gl .14s steps(2)}
+@keyframes gl{50%{transform:translateX(2px);text-shadow:-1px 0 var(--g2)}}
+.ca #desk,.ca #bar{filter:url(#ca)}
+@media(max-width:700px){
+ #icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));align-content:start;gap:4px;padding:16px;inset:28px 0 auto}
+ #icons .ico{position:static;width:auto}
+ .sig{left:20px;bottom:24px;gap:14px}.sig .sm{display:none}
+ .win{left:4px!important;width:calc(100vw - 10px)!important}
+ .win.front{box-shadow:none}
+ #bar>button{padding:0 6px;font-size:11px}
+ #bar .hm{display:none}
+ .toast{right:8px}
+ .cm{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#rain{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <filter id="ca" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/><feOffset id="caR" in="r" dx="-3" dy="0" result="ro"/>
+  <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+  <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/><feOffset id="caB" in="b" dx="3" dy="0" result="bo"/>
+  <feComposite in="ro" in2="g" operator="arithmetic" k2="1" k3="1" result="rg"/><feComposite in="rg" in2="bo" operator="arithmetic" k2="1" k3="1"/>
+ </filter>
+ <symbol id="folder" viewBox="0 0 16 14" shape-rendering="crispEdges"><path d="M1 2h5v1h1v1h8v9H1z" style="fill:var(--icf)"/><path d="M0 2h1v11H0zM1 13h15v1H1zM15 4h1v9h-1zM1 1h5v1H1zM6 2h1v1H6zM7 3h8v1H7zM1 5h14v1H1z" style="fill:var(--ico)"/></symbol>
+ <symbol id="vid" viewBox="0 0 16 14" shape-rendering="crispEdges"><path d="M1 1h14v12H1z" style="fill:var(--ico)"/><path d="M2 2h12v10H2z" style="fill:var(--icf)"/><path d="M6 4h1v6H6zM7 5h1v4H7zM8 6h1v2H8zM2 2h1v1H2zM2 11h1v1H2zM13 2h1v1h-1zM13 11h1v1h-1z" style="fill:var(--ico)"/></symbol>
+ <symbol id="app" viewBox="0 0 16 14" shape-rendering="crispEdges"><path d="M1 0h14v14H1z" style="fill:var(--ico)"/><path d="M2 1h12v9H2zM2 11h12v2H2z" style="fill:var(--icf)"/><path d="M3 2h10v7H3z" style="fill:var(--ico)"/><path d="M4 4h1v1H4zM5 5h1v1H5zM4 6h1v1H4zM7 6h3v1H7z" style="fill:var(--icf)"/></symbol>
+ <symbol id="txt" viewBox="0 0 16 14" shape-rendering="crispEdges"><path d="M3 0h8l3 3v11H3z" style="fill:var(--ico)"/><path d="M4 1h7v3h2v9H4z" style="fill:var(--icf)"/><path d="M5 5h7v1H5zM5 7h7v1H5zM5 9h5v1H5zM5 11h6v1H5z" style="fill:var(--ico)"/></symbol>
+ <symbol id="mail" viewBox="0 0 16 14" shape-rendering="crispEdges"><path d="M0 2h16v11H0z" style="fill:var(--ico)"/><path d="M1 3h14v9H1z" style="fill:var(--icf)"/><path d="M2 4h1v1H2zM3 5h2v1H3zM5 6h2v1H5zM7 7h2v1H7zM9 6h2v1H9zM11 5h2v1h-2zM13 4h1v1h-1z" style="fill:var(--ico)"/></symbol>
+ <symbol id="trash" viewBox="0 0 16 14" shape-rendering="crispEdges"><path d="M2 2h12v2H2zM6 0h4v2H6zM3 4h10v10H3z" style="fill:var(--ico)"/><path d="M4 4h8v9H4z" style="fill:var(--icf)"/><path d="M5 5h1v7H5zM7 5h1v7H7zM10 5h1v7h-1z" style="fill:var(--ico)"/></symbol>
+ <symbol id="chat" viewBox="0 0 16 14" shape-rendering="crispEdges"><path d="M1 1h10v8H5l-3 3V9H1zM12 4h3v7h-1v3l-3-3H7v-1h5z" style="fill:var(--ico)"/><path d="M2 2h8v6H4l-1 1V8H2zM13 5h1v5h-1zM8 10h4v0z" style="fill:var(--icf)"/><path d="M4 4h1v1H4zM7 4h1v1H7zM4 6h4v1H4z" style="fill:var(--ico)"/></symbol>
+ <symbol id="opts" viewBox="0 0 16 14" shape-rendering="crispEdges"><path d="M1 1h14v12H1z" style="fill:var(--ico)"/><path d="M2 2h12v10H2z" style="fill:var(--icf)"/><path d="M4 3h1v8H4zM8 3h1v8H8zM11 3h1v8h-1zM3 5h3v2H3zM7 8h3v2H7zM10 4h3v2h-3z" style="fill:var(--ico)"/></symbol>
+ <symbol id="mac" viewBox="0 0 16 18" shape-rendering="crispEdges"><path d="M2 0h12v18H2z" style="fill:var(--ico)"/><path d="M3 1h10v16H3z" style="fill:var(--icf)"/><path d="M4 2h8v8H4z" style="fill:var(--ico)"/><path d="M6 4h1v1H6zM9 4h1v1H9zM5 7h1v1H5zM10 7h1v1h-1zM6 8h4v1H6z" style="fill:var(--icf)"/><path d="M5 13h3v1H5zM4 15h8v1H4z" style="fill:var(--ico)"/></symbol>
+</svg>
+
+<div id="boot"><div class="bn">NAIK</div><div class="lb"><i></i></div><p></p></div>
+
+<nav id="bar">
+ <button data-m="mA" aria-expanded="false">◆</button>
+ <button data-m="mF" aria-expanded="false" data-l="file"></button>
+ <button data-m="mE" aria-expanded="false" class="hm" data-l="edit"></button>
+ <button data-m="mV" aria-expanded="false" data-l="view"></button>
+ <button data-m="mW" aria-expanded="false" class="hm" data-l="window"></button>
+ <button data-m="mH" aria-expanded="false" class="hm" data-l="help"></button>
+ <div class="r"><button data-a="msn" class="hm">Messenger</button><button data-m="mL" aria-expanded="false" id="langBtn" style="background:none;border:0;height:27px;padding:0 10px;font:12px var(--px);color:var(--g)"></button><span id="clock"></span></div>
+</nav>
+<div class="drop" id="mA"></div>
+<div class="drop" id="mF"></div>
+<div class="drop" id="mE"></div>
+<div class="drop" id="mV"></div>
+<div class="drop" id="mW"></div>
+<div class="drop" id="mH"></div>
+<div class="drop" id="mL"></div>
+<div class="drop" id="ctx"></div>
+
+<main id="desk">
+ <canvas id="rain"></canvas>
+ <div class="cm a"></div><div class="cm b"></div><div class="cm c"></div><div class="cm d"></div>
+ <div class="sig"><div class="big">NAIK</div><div class="sm"></div></div>
+ <div id="icons"></div>
+ <button class="ico" id="trashIco" data-open="trash"><svg><use href="#trash"/></svg><span id="trashLbl"></span></button>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const touch=matchMedia('(hover:none)').matches,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ===== idiomas ===== */
+const LANGS={es:'Español',en:'English',ja:'日本語',zh:'中文',de:'Deutsch'},LK=Object.keys(LANGS),LOC={es:'es-CL',en:'en-US',ja:'ja-JP',zh:'zh-CN',de:'de-DE'};
+const I18N=Object.assign({"emptyF": ["Esta carpeta está vacía por ahora.", "This folder is empty for now.", "このフォルダは今のところ空です。", "此文件夹暂时为空。", "Dieser Ordner ist vorerst leer."], "openPlayer": ["ABRIR EN REPRODUCTOR", "OPEN IN PLAYER", "プレーヤーで開く", "在播放器中打开", "IM PLAYER ÖFFNEN"], "b_empty": ["{0} todavía está vacía. Por ahora el trabajo está en Media Art; te la abrí.", "{0} is still empty. For now the work is in Media Art; I opened it for you.", "{0}はまだ空です。今のところ作品はメディアアートにあります。開きました。", "{0}目前还是空的。作品暂时都在媒体艺术里,已为你打开。", "{0} ist noch leer. Die Arbeiten sind vorerst in Medienkunst; ich habe den Ordner geöffnet."]},{"file": ["Archivo", "File", "ファイル", "文件", "Ablage"], "edit": ["Edición", "Edit", "編集", "编辑", "Bearbeiten"], "view": ["Ver", "View", "表示", "显示", "Darstellung"], "window": ["Ventana", "Window", "ウインドウ", "窗口", "Fenster"], "help": ["Ayuda", "Help", "ヘルプ", "帮助", "Hilfe"], "about": ["Acerca de NAIK.OS…", "About NAIK.OS…", "NAIK.OSについて…", "关于 NAIK.OS…", "Über NAIK.OS…"], "aboutT": ["Acerca de NAIK.OS", "About NAIK.OS", "NAIK.OSについて", "关于 NAIK.OS", "Über NAIK.OS"], "cpanel": ["Panel de control", "Control Panel", "コントロールパネル", "控制面板", "Kontrollfeld"], "undo": ["Deshacer", "Undo", "取り消す", "撤销", "Widerrufen"], "selall": ["Seleccionar todo", "Select all", "すべてを選択", "全选", "Alles auswählen"], "copymail": ["Copiar correo", "Copy email", "メールをコピー", "复制邮箱", "E-Mail kopieren"], "helpOS": ["Ayuda de NAIK.OS", "NAIK.OS Help", "NAIK.OSヘルプ", "NAIK.OS 帮助", "NAIK.OS-Hilfe"], "askbot": ["Preguntarle a NAIK_bot", "Ask NAIK_bot", "NAIK_botに聞く", "询问 NAIK_bot", "NAIK_bot fragen"], "chskin": ["Cambiar skin…", "Change skin…", "スキンを変更…", "更换皮肤…", "Skin ändern…"], "arrIcons": ["Ordenar íconos", "Clean up icons", "アイコンを整頓", "整理图标", "Symbole aufräumen"], "tile": ["Ordenar ventanas", "Arrange windows", "ウインドウを整列", "排列窗口", "Fenster anordnen"], "closeall": ["Cerrar todo", "Close all", "すべて閉じる", "全部关闭", "Alle schließen"], "nowin": ["Sin ventanas abiertas", "No open windows", "開いているウインドウはありません", "没有打开的窗口", "Keine offenen Fenster"], "openX": ["Abrir {0}", "Open {0}", "{0}を開く", "打开{0}", "{0} öffnen"], "player": ["Reproductor", "Player", "プレーヤー", "播放器", "Player"], "viewer": ["Visor de imágenes", "Image viewer", "画像ビューア", "图片查看器", "Bildbetrachter"], "viewerT": ["Visor", "Viewer", "ビューア", "查看器", "Betrachter"], "options": ["Opciones…", "Options…", "オプション…", "选项…", "Optionen…"], "closewin": ["Cerrar ventana", "Close window", "ウインドウを閉じる", "关闭窗口", "Fenster schließen"], "restart": ["Reiniciar", "Restart", "再起動", "重新启动", "Neustart"], "shutdown": ["Apagar…", "Shut down…", "システム終了…", "关机…", "Ausschalten…"], "asIcons": ["Como íconos", "As icons", "アイコン表示", "图标视图", "Als Symbole"], "asList": ["Como lista", "As list", "リスト表示", "列表视图", "Als Liste"], "language": ["Idioma", "Language", "言語", "语言", "Sprache"], "auto": ["Automático", "Automatic", "自動", "自动", "Automatisch"], "autoDet": ["Automático ({0})", "Automatic ({0})", "自動({0})", "自动({0})", "Automatisch ({0})"], "sig1": ["Producción creativa", "Creative production", "クリエイティブ・プロダクション", "创意制作", "Kreativproduktion"], "city": ["Concepción, Chile", "Concepción, Chile", "チリ・コンセプシオン", "智利 · 康塞普西翁", "Concepción, Chile"], "code": ["Código", "Code", "コード", "代码", "Code"], "meIco": ["Sobre mí.txt", "About me.txt", "プロフィール.txt", "关于我.txt", "Über mich.txt"], "contact": ["Contacto", "Contact", "連絡先", "联系", "Kontakt"], "trash": ["Papelera", "Trash", "ゴミ箱", "废纸篓", "Papierkorb"], "name": ["Nombre", "Name", "名前", "名称", "Name"], "type": ["Tipo", "Type", "種類", "类型", "Typ"], "client": ["Cliente", "Client", "クライアント", "客户", "Kunde"], "year": ["Año", "Year", "年", "年份", "Jahr"], "tools": ["Herramientas", "Tools", "ツール", "工具", "Tools"], "img": ["Imagen", "Image", "画像", "图片", "Bild"], "vid": ["Video", "Video", "ビデオ", "视频", "Video"], "app": ["Aplicación", "Application", "アプリケーション", "应用程序", "Programm"], "items": ["{0} elementos", "{0} items", "{0} 項目", "{0} 项", "{0} Objekte"], "addImgs": ["AGREGAR IMÁGENES", "ADD IMAGES", "画像を追加", "添加图片", "BILDER HINZUFÜGEN"], "navHint": ["← → o desliza para navegar", "← → or swipe to browse", "← → またはスワイプで移動", "← → 或滑动浏览", "← → oder wischen zum Blättern"], "prev": ["Anterior", "Previous", "前へ", "上一个", "Zurück"], "next": ["Siguiente", "Next", "次へ", "下一个", "Weiter"], "prompt": ["Prompt", "Prompt", "プロンプト", "提示词", "Prompt"], "localFile": ["Archivo local", "Local file", "ローカルファイル", "本地文件", "Lokale Datei"], "localDesc": ["Cargado desde tu equipo; solo se ve en este navegador.", "Loaded from your device; only visible in this browser.", "お使いの端末から読み込みました。このブラウザでのみ表示されます。", "从你的设备载入,仅在此浏览器中可见。", "Von deinem Gerät geladen; nur in diesem Browser sichtbar."], "addVids": ["AGREGAR VIDEOS", "ADD VIDEOS", "ビデオを追加", "添加视频", "VIDEOS HINZUFÜGEN"], "loopoff": ["LOOP: NO", "LOOP: OFF", "ループ: オフ", "循环: 关", "LOOP: AUS"], "loopall": ["LOOP: LISTA", "LOOP: LIST", "ループ: 全体", "循环: 列表", "LOOP: LISTE"], "loopone": ["LOOP: UNO", "LOOP: ONE", "ループ: 1本", "循环: 单个", "LOOP: EINS"], "shuffle": ["ALEATORIO", "SHUFFLE", "シャッフル", "随机", "ZUFALL"], "sound": ["SONIDO", "SOUND", "サウンド", "声音", "TON"], "muted": ["SILENCIO", "MUTED", "ミュート", "静音", "STUMM"], "paused": ["|| PAUSA", "|| PAUSE", "|| PAUSE", "|| PAUSE", "|| PAUSE"], "playlist": ["Playlist", "Playlist", "プレイリスト", "播放列表", "Playlist"], "fullscreen": ["Pantalla completa", "Fullscreen", "全画面", "全屏", "Vollbild"], "play": ["Reproducir", "Play", "再生", "播放", "Abspielen"], "pause": ["Pausa", "Pause", "一時停止", "暂停", "Pause"], "position": ["Posición", "Position", "再生位置", "进度", "Position"], "desktop": ["Escritorio", "Desktop", "デスクトップ", "桌面", "Schreibtisch"], "background": ["Fondo", "Background", "背景", "背景", "Hintergrund"], "bg_ret": ["retícula", "grid", "グリッド", "网格", "Raster"], "bg_rain": ["lluvia", "rain", "雨", "代码雨", "Regen"], "bg_plain": ["liso", "plain", "無地", "纯色", "schlicht"], "glitchF": ["Glitch en carpetas", "Glitch in folders", "フォルダのグリッチ", "文件夹故障效果", "Glitch in Ordnern"], "ca": ["Aberración cromática", "Chromatic aberration", "色収差", "色差效果", "Chromatische Aberration"], "test": ["PROBAR", "TEST", "テスト", "试一下", "TESTEN"], "sounds": ["Sonidos del sistema", "System sounds", "システムサウンド", "系统声音", "Systemklänge"], "folderView": ["Vista de carpetas", "Folder view", "フォルダの表示", "文件夹视图", "Ordneransicht"], "v_icons": ["íconos", "icons", "アイコン", "图标", "Symbole"], "v_list": ["lista", "list", "リスト", "列表", "Liste"], "iconPos": ["Posición de íconos", "Icon positions", "アイコンの位置", "图标位置", "Symbolpositionen"], "arrange": ["ORDENAR", "CLEAN UP", "整頓", "整理", "AUFRÄUMEN"], "savedPrefs": ["Preferencias guardadas en este navegador", "Preferences saved in this browser", "設定はこのブラウザに保存されます", "偏好设置保存在此浏览器中", "Einstellungen werden in diesem Browser gespeichert"], "sk_matrix": ["Negro / Verde", "Black / Green", "黒 / 緑", "黑 / 绿", "Schwarz / Grün"], "sk_ambar": ["Negro / Naranjo", "Black / Orange", "黒 / オレンジ", "黑 / 橙", "Schwarz / Orange"], "sk_papel": ["Blanco / Negro", "White / Black", "白 / 黒", "白 / 黑", "Weiß / Schwarz"], "sk_tinta": ["Negro / Blanco", "Black / White", "黒 / 白", "黑 / 白", "Schwarz / Weiß"], "sk_gameboy": ["Game Boy", "Game Boy", "ゲームボーイ", "Game Boy", "Game Boy"], "online": ["En línea · pregúntame por el portafolio", "Online · ask me about the portfolio", "オンライン · ポートフォリオについて聞いてね", "在线 · 问我关于作品集的事", "Online · frag mich zum Portfolio"], "chip1": ["¿Quién es Naik?", "Who is Naik?", "Naikって誰?", "Naik 是谁?", "Wer ist Naik?"], "chip2": ["Muéstrame Media Art", "Show me Media Art", "メディアアートを見せて", "给我看媒体艺术", "Zeig mir Medienkunst"], "chip3": ["Cámbiate a Game Boy", "Switch to Game Boy", "ゲームボーイにして", "切换到 Game Boy", "Wechsle zu Game Boy"], "chip4": ["¿Cómo cotizo?", "How do I get a quote?", "見積もりはどうすれば?", "怎么询价?", "Wie bekomme ich ein Angebot?"], "nudge": ["ZUMBIDO", "NUDGE", "呼び出し", "闪屏振动", "ANSTUPSEN"], "msgPh": ["Escribe un mensaje…", "Type a message…", "メッセージを入力…", "输入消息…", "Nachricht schreiben…"], "message": ["Mensaje", "Message", "メッセージ", "消息", "Nachricht"], "send": ["ENVIAR", "SEND", "送信", "发送", "SENDEN"], "says": ["{0} dice:", "{0} says:", "{0} の発言:", "{0} 说:", "{0} sagt:"], "you": ["Tú", "You", "あなた", "你", "Du"], "typing": ["NAIK_bot está escribiendo…", "NAIK_bot is typing…", "NAIK_botが入力中…", "NAIK_bot 正在输入…", "NAIK_bot schreibt…"], "greet": ["¡Hola! Soy NAIK_bot. Puedo mostrarte proyectos, abrir carpetas o cambiar el skin. ¿Qué buscas?", "Hi! I'm NAIK_bot. I can show you projects, open folders or change the skin. What are you looking for?", "こんにちは!NAIK_botです。作品を見せたり、フォルダを開いたり、スキンを変えたりできます。何をお探しですか?", "你好!我是 NAIK_bot。我可以给你看作品、打开文件夹或更换皮肤。你想看什么?", "Hallo! Ich bin NAIK_bot. Ich kann dir Projekte zeigen, Ordner öffnen oder den Skin wechseln. Was suchst du?"], "nudgeSent": ["¡Has enviado un zumbido!", "You sent a nudge!", "呼び出しを送りました!", "你发送了一个闪屏振动!", "Du hast angestupst!"], "nudgeBack": ["¡NAIK_bot te ha enviado un zumbido de vuelta! ;)", "NAIK_bot nudged you back! ;)", "NAIK_botから呼び出しが返ってきました! ;)", "NAIK_bot 也给你发了一个闪屏振动! ;)", "NAIK_bot hat zurückgestupst! ;)"], "signedIn": ["acaba de iniciar sesión", "has just signed in", "がサインインしました", "刚刚上线", "hat sich gerade angemeldet"], "b_skinDone": ["Listo, skin {0} :)", "Done, skin {0} :)", "スキンを{0}にしました :)", "好了,皮肤换成{0} :)", "Erledigt, Skin {0} :)"], "b_skinOpen": ["Te abrí el Panel de control: ahí eliges el skin.", "I opened the Control Panel: pick your skin there.", "コントロールパネルを開きました。そこでスキンを選べます。", "我打开了控制面板,在那里选择皮肤。", "Ich habe das Kontrollfeld geöffnet: Dort wählst du den Skin."], "b_contact": ["Escríbele a {0} con tu idea y plazos. Te abrí la ventana de contacto.", "Write to {0} with your idea and timeline. I opened the contact window.", "{0} までアイデアとスケジュールを送ってください。連絡先ウインドウを開きました。", "请把你的想法和时间安排发到 {0}。我已打开联系窗口。", "Schreib an {0} mit deiner Idee und deinem Zeitplan. Ich habe das Kontaktfenster geöffnet."], "b_ia": ["En IA hay branded content y universos originales, con el prompt de cada pieza. Te abrí la carpeta.", "The AI folder has branded content and original universes, each with its prompt. I opened it for you.", "AIフォルダにはブランデッドコンテンツとオリジナル作品があり、それぞれプロンプト付きです。開きました。", "AI 文件夹里有品牌内容和原创世界观,每件都附有提示词。已为你打开。", "Im KI-Ordner gibt es Branded Content und eigene Welten, jeweils mit Prompt. Ich habe ihn geöffnet."], "b_anim": ["Te abrí Animación: personajes, campañas y una parodia para TikTok.", "I opened Animation: characters, campaigns and a TikTok parody.", "アニメーションを開きました:キャラクター、キャンペーン、TikTok用パロディ。", "已打开动画:角色、广告活动和一个 TikTok 恶搞。", "Animation ist offen: Figuren, Kampagnen und eine TikTok-Parodie."], "b_post": ["Post Producción está abierta: video, key visuals y composición.", "Post-production is open: video, key visuals and compositing.", "ポストプロダクションを開きました:映像、キービジュアル、コンポジット。", "后期制作已打开:视频、主视觉与合成。", "Postproduktion ist offen: Video, Key Visuals und Compositing."], "b_media": ["Te abrí Media Art: instalaciones de luz, escenarios, mapping y la electrónica detrás.", "I opened Media Art: light installations, stages, mapping and the electronics behind them.", "メディアアートを開きました:光のインスタレーション、ステージ、マッピング、電子工作。", "已打开媒体艺术:灯光装置、舞台、投影映射和背后的电子装置。", "Medienkunst ist offen: Lichtinstallationen, Bühnen, Mapping und die Elektronik dahinter."], "b_ilus": ["Te abrí Ilustración.", "I opened Illustration.", "イラストを開きました。", "已打开插画。", "Illustration ist offen."], "b_tres": ["Te abrí la carpeta 3D.", "I opened the 3D folder.", "3Dフォルダを開きました。", "已打开 3D 文件夹。", "Der 3D-Ordner ist offen."], "b_code": ["Vibecoding está abierto. VIBEMACHINE y submarino.toe se pueden tocar ;)", "Vibecoding is open. VIBEMACHINE and submarino.toe are playable ;)", "Vibecodingを開きました。VIBEMACHINEとsubmarino.toeは遊べます ;)", "Vibecoding 已打开。VIBEMACHINE 和 submarino.toe 可以直接玩 ;)", "Vibecoding ist offen. VIBEMACHINE und submarino.toe sind spielbar ;)"], "b_hello": ["¡Hola! Soy NAIK_bot. Pregúntame por animación, post, IA, ilustración, 3D, vibecoding o cómo contactar a Naik.", "Hi! I'm NAIK_bot. Ask me about animation, post, AI, illustration, 3D, vibecoding or how to contact Naik.", "こんにちは!NAIK_botです。アニメーション、ポスト、AI、イラスト、3D、vibecoding、Naikへの連絡方法など聞いてください。", "你好!我是 NAIK_bot。可以问我动画、后期、AI、插画、3D、vibecoding,或如何联系 Naik。", "Hallo! Ich bin NAIK_bot. Frag mich nach Animation, Post, KI, Illustration, 3D, Vibecoding oder wie du Naik erreichst."], "b_unknown": ["No te cacho del todo :P Prueba con: IA, animación, post, 3D, vibecoding, skin o contacto.", "Not sure I got that :P Try: AI, animation, post, 3D, vibecoding, skin or contact.", "ちょっとわかりませんでした :P AI、アニメーション、ポスト、3D、vibecoding、スキン、連絡先などで試してね。", "没太明白 :P 试试:AI、动画、后期、3D、vibecoding、皮肤或联系。", "Das habe ich nicht ganz verstanden :P Versuch: KI, Animation, Post, 3D, Vibecoding, Skin oder Kontakt."], "bio": ["Naik es productor creativo en Concepción, Chile. Hace animación, post producción, ilustración, 3D, e imágenes y video con IA para marcas y para historias originales con alma de cine. Escribe prompts para Midjourney, Stable Diffusion, Flux y GPT Image 2, y dirige video en Seedance 2.0, Kling, Runway y Sora. También programa instrumentos y visuales: synths para consolas portátiles, TouchDesigner, ROMs homebrew.", "Naik is a creative producer based in Concepción, Chile. He makes animation, post-production, illustration, 3D, and AI images and video for brands and for original stories with a cinematic soul. He writes prompts for Midjourney, Stable Diffusion, Flux and GPT Image 2, and directs video in Seedance 2.0, Kling, Runway and Sora. He also codes instruments and visuals: synths for handheld consoles, TouchDesigner, homebrew ROMs.", "Naikはチリ・コンセプシオンを拠点とするクリエイティブ・プロデューサー。ブランドや映画的なオリジナル作品のために、アニメーション、ポストプロダクション、イラスト、3D、AIによる画像と映像を手がけています。Midjourney、Stable Diffusion、Flux、GPT Image 2のプロンプトを書き、Seedance 2.0、Kling、Runway、Soraで映像を演出。携帯ゲーム機用シンセ、TouchDesigner、自作ROMなど、楽器やビジュアルのプログラミングもしています。", "Naik 是常驻智利康塞普西翁的创意制作人。他为品牌和富有电影感的原创故事制作动画、后期、插画、3D,以及 AI 图像和视频。他为 Midjourney、Stable Diffusion、Flux 和 GPT Image 2 编写提示词,并用 Seedance 2.0、Kling、Runway 和 Sora 执导视频。他还编程制作乐器和视觉作品:掌机合成器、TouchDesigner、自制 ROM。", "Naik ist Kreativproduzent aus Concepción, Chile. Er macht Animation, Postproduktion, Illustration, 3D sowie KI-Bilder und -Videos für Marken und für eigene Geschichten mit filmischer Seele. Er schreibt Prompts für Midjourney, Stable Diffusion, Flux und GPT Image 2 und inszeniert Videos in Seedance 2.0, Kling, Runway und Sora. Außerdem programmiert er Instrumente und Visuals: Synths für Handheld-Konsolen, TouchDesigner, Homebrew-ROMs."], "meHi": ["Hola, soy Naik", "Hi, I'm Naik", "こんにちは、Naikです", "你好,我是 Naik", "Hallo, ich bin Naik"], "meNote": ["Abre una carpeta para ver el trabajo. Las piezas de Vibecoding se pueden tocar.", "Open a folder to see the work. The Vibecoding pieces are playable.", "フォルダを開いて作品をご覧ください。Vibecodingの作品は実際に遊べます。", "打开文件夹查看作品。Vibecoding 里的作品可以直接玩。", "Öffne einen Ordner, um die Arbeiten zu sehen. Die Vibecoding-Stücke sind spielbar."], "plain": ["texto plano", "plain text", "テキスト", "纯文本", "Nur-Text"], "talk": ["Hablemos", "Let's talk", "お話ししましょう", "聊聊吧", "Lass uns reden"], "email": ["Correo", "Email", "メール", "邮箱", "E-Mail"], "base": ["Base", "Based in", "拠点", "所在地", "Standort"], "copyBtn": ["COPIAR CORREO", "COPY EMAIL", "メールをコピー", "复制邮箱", "E-MAIL KOPIEREN"], "sampleNote": ["Datos de ejemplo: cámbialos por los tuyos.", "Sample details: replace them with yours.", "サンプル情報です。ご自身の情報に置き換えてください。", "示例信息:请替换成你的。", "Beispieldaten: Ersetze sie durch deine."], "copied": ["Correo copiado: {0}", "Email copied: {0}", "メールをコピーしました: {0}", "邮箱已复制:{0}", "E-Mail kopiert: {0}"], "aboutBody": ["Memoria: 64 MB de sueños<br>Procesador: café + prompts", "Memory: 64 MB of dreams<br>Processor: coffee + prompts", "メモリ: 夢 64 MB<br>プロセッサ: コーヒー + プロンプト", "内存:64 MB 梦想<br>处理器:咖啡 + 提示词", "Speicher: 64 MB Träume<br>Prozessor: Kaffee + Prompts"], "madeWith": ["© 2026 · hecho con vibecoding", "© 2026 · made with vibecoding", "© 2026 · vibecodingで制作", "© 2026 · 用 vibecoding 制作", "© 2026 · mit Vibecoding gemacht"], "trashNote": ["Renders que no sobrevivieron al cliente.", "Renders that didn't survive the client.", "クライアントを生き延びられなかったレンダー。", "没能熬过客户审核的渲染。", "Renderings, die den Kunden nicht überlebt haben."], "emptyBtn": ["VACIAR PAPELERA", "EMPTY TRASH", "ゴミ箱を空にする", "清空废纸篓", "PAPIERKORB ENTLEEREN"], "emptyErr": ["No se puede vaciar la papelera: los renders malos son eternos.", "The trash can't be emptied: bad renders are forever.", "ゴミ箱を空にできません。失敗したレンダーは永遠です。", "无法清空废纸篓:糟糕的渲染永垂不朽。", "Der Papierkorb lässt sich nicht leeren: Schlechte Renderings sind ewig."], "tr0": ["Seis dedos. Siete, en realidad.", "Six fingers. Seven, actually.", "指が6本。いや、7本。", "六根手指。其实是七根。", "Sechs Finger. Eigentlich sieben."], "tr1": ["Nunca más.", "Never again.", "二度とやらない。", "再也不了。", "Nie wieder."], "howto": ["Cómo usar NAIK.OS", "How to use NAIK.OS", "NAIK.OSの使い方", "如何使用 NAIK.OS", "So benutzt du NAIK.OS"], "h_open": ["Abrir", "Open", "開く", "打开", "Öffnen"], "h_openD": ["Doble clic (un toque en celular)", "Double-click (tap on mobile)", "ダブルクリック(スマホはタップ)", "双击(手机上轻点)", "Doppelklick (auf dem Handy tippen)"], "h_move": ["Mover", "Move", "移動", "移动", "Bewegen"], "h_moveD": ["Arrastra la barra de una ventana o un ícono", "Drag a window's title bar or an icon", "ウインドウのタイトルバーかアイコンをドラッグ", "拖动窗口标题栏或图标", "Ziehe die Titelleiste eines Fensters oder ein Symbol"], "h_shade": ["Plegar", "Collapse", "しまう", "折叠", "Einklappen"], "h_shadeD": ["Doble clic en la barra de título", "Double-click the title bar", "タイトルバーをダブルクリック", "双击标题栏", "Doppelklick auf die Titelleiste"], "h_close": ["Cerrar", "Close", "閉じる", "关闭", "Schließen"], "h_closeD": ["Cuadro izquierdo o tecla Esc", "Left box or Esc key", "左のボックスかEscキー", "左侧方框或 Esc 键", "Linkes Feld oder Esc-Taste"], "h_sel": ["Seleccionar", "Select", "選択", "选择", "Auswählen"], "h_selD": ["Arrastra sobre el escritorio", "Drag across the desktop", "デスクトップ上をドラッグ", "在桌面上拖动", "Über den Schreibtisch ziehen"], "h_menu": ["Menú", "Menu", "メニュー", "菜单", "Menü"], "h_menuD": ["Clic derecho en el escritorio", "Right-click the desktop", "デスクトップを右クリック", "在桌面上右键点击", "Rechtsklick auf den Schreibtisch"], "h_skinD": ["Archivo › Opciones", "File › Options", "ファイル › オプション", "文件 › 选项", "Ablage › Optionen"], "h_langD": ["Botón de idioma en la barra de menú", "Language button in the menu bar", "メニューバーの言語ボタン", "菜单栏中的语言按钮", "Sprachknopf in der Menüleiste"], "h_viewerD": ["← → o desliza para cambiar de imagen", "← → or swipe to change image", "← → またはスワイプで画像を切り替え", "← → 或滑动切换图片", "← → oder wischen, um das Bild zu wechseln"], "h_playerD": ["Espacio pausa, ← → cambia de video", "Space pauses, ← → changes video", "スペースで一時停止、← → で動画を切り替え", "空格暂停,← → 切换视频", "Leertaste pausiert, ← → wechselt das Video"], "off1": ["Ya puedes apagar tu computador<br>de forma segura.", "It is now safe to turn off<br>your computer.", "コンピュータの電源を<br>切っても安全です。", "现在可以安全地<br>关闭电脑了。", "Sie können den Computer<br>jetzt ausschalten."], "off2": ["clic para reiniciar", "click to restart", "クリックで再起動", "点击重新启动", "Klicken zum Neustart"], "booting": ["NAIK.OS 3.0 — iniciando", "NAIK.OS 3.0 — starting up", "NAIK.OS 3.0 — 起動中", "NAIK.OS 3.0 — 正在启动", "NAIK.OS 3.0 — startet"], "synthHint": ["Toca las celdas para armar una línea de bajo. Cada fila es una nota de la escala.", "Tap the cells to build a bassline. Each row is a note of the scale.", "セルをタップしてベースラインを作ろう。各行が音階の1音です。", "点击格子来编排贝斯线,每一行是音阶中的一个音。", "Tippe auf die Zellen, um eine Basslinie zu bauen. Jede Reihe ist ein Ton der Tonleiter."], "soundOnOff": ["♪ SONIDO: {0}", "♪ SOUND: {0}", "♪ サウンド: {0}", "♪ 声音: {0}", "♪ TON: {0}"], "clear": ["VACIAR", "CLEAR", "クリア", "清空", "LEEREN"], "closeA": ["Cerrar", "Close", "閉じる", "关闭", "Schließen"], "shadeA": ["Plegar", "Collapse", "しまう", "折叠", "Einklappen"], "zoomA": ["Maximizar", "Maximize", "最大化", "最大化", "Maximieren"], "mailCopied": ["Correo", "Email", "メール", "邮箱", "E-Mail"]});
+const CLX={"Seminario": ["Seminario", "Seminar", "セミナー", "研讨会", "Seminar"], "Campaña": ["Campaña", "Campaign", "キャンペーン", "广告活动", "Kampagne"], "Original · TikTok": ["Original · TikTok", "Original · TikTok", "オリジナル · TikTok", "原创 · TikTok", "Original · TikTok"], "Key visual": ["Key visual", "Key visual", "キービジュアル", "主视觉", "Key Visual"], "Campaña deportiva": ["Campaña deportiva", "Sports campaign", "スポーツキャンペーン", "体育广告", "Sportkampagne"], "Branded content": ["Branded content", "Branded content", "ブランデッドコンテンツ", "品牌内容", "Branded Content"], "Original": ["Original", "Original", "オリジナル", "原创", "Original"], "Escena deportiva": ["Escena deportiva", "Sports scene", "スポーツシーン", "体育场景", "Sportszene"], "Personal": ["Personal", "Personal", "個人制作", "个人作品", "Eigenes Projekt"], "App Android": ["App Android", "Android app", "Androidアプリ", "安卓应用", "Android-App"]};
+const detectLang=()=>{for(const l of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'])){const b=String(l).toLowerCase().split('-')[0];if(LANGS[b])return b}return'en'};
+let LANG='es';
+const t=(k,...a)=>{const v=I18N[k];let r=v?(v[LK.indexOf(LANG)]??v[0]):k;a.forEach((x,i)=>r=r.split('{'+i+'}').join(x));return r};
+const L=v=>Array.isArray(v)?(v[LK.indexOf(LANG)]||v[0]):v==='__localDesc'?t('localDesc'):(v||'');
+const clx=c=>c==='__local'?t('localFile'):L(CLX[c]||c);
+const LS={get(k,d){try{const v=localStorage.getItem('naikos.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('naikos.'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ===== CONTENIDO (texto de ejemplo: reemplaza títulos, descripciones y agrega tus videos) ===== */
+const CATS={
+ anim:{n:["Animación", "Animation", "アニメーション", "动画", "Animation"],d:["Personajes y piezas narrativas animadas con IA.", "Characters and narrative pieces animated with AI.", "AIでアニメーション化したキャラクターと物語作品。", "用 AI 制作的角色与叙事动画。", "Figuren und erzählerische Stücke, mit KI animiert."],items:[]},
+ post:{n:["Post Producción", "Post-production", "ポストプロダクション", "后期制作", "Postproduktion"],d:["Composición, color y montaje para campañas.", "Compositing, color and editing for campaigns.", "キャンペーンのためのコンポジット、カラー、編集。", "为广告活动做合成、调色与剪辑。", "Compositing, Farbe und Schnitt für Kampagnen."],items:[]},
+ ia:{n:["IA", "AI", "AI", "AI", "KI"],d:["Imagen generativa con dirección de arte y el prompt a la vista.", "Generative imagery with art direction, prompt included.", "アートディレクションを効かせた生成画像。プロンプト付き。", "有艺术指导的生成式图像,附上提示词。", "Generative Bilder mit Art Direction, inklusive Prompt."],items:[]},
+ ilus:{n:["Ilustración", "Illustration", "イラスト", "插画", "Illustration"],d:["Ilustración digital, retrato y pixel art.", "Digital illustration, portraiture and pixel art.", "デジタルイラスト、ポートレート、ピクセルアート。", "数字插画、肖像与像素艺术。", "Digitale Illustration, Porträt und Pixel-Art."],items:[]},
+ tres:{n:["3D", "3D", "3D", "3D", "3D"],d:["Escenas, objetos y animación en 3D.", "Scenes, objects and 3D animation.", "3Dのシーン、オブジェクト、アニメーション。", "3D 场景、物体与动画。", "Szenen, Objekte und 3D-Animation."],items:[]},
+ media:{n:["Media Art", "Media Art", "メディアアート", "媒体艺术", "Medienkunst"],d:["Instalaciones de luz, escenarios, proyecciones y la electrónica detrás.", "Light installations, stages, projections and the electronics behind them.", "光のインスタレーション、ステージ、プロジェクション、そしてそれを支える電子工作。", "灯光装置、舞台、投影,以及背后的电子装置。", "Lichtinstallationen, Bühnen, Projektionen und die Elektronik dahinter."],items:[
+  {t:"Estructuras de luz",k:'img',src:'media/01.jpg',th:'media/t/01.jpg',d:["Seis marcos de tubos LED encendidos al aire libre.", "Six frames of LED tubes lit up outdoors.", "屋外で点灯した6つのLEDチューブのフレーム。", "户外点亮的六组 LED 灯管框架。", "Sechs Rahmen aus LED-Röhren, im Freien beleuchtet."]},
+  {t:"Escultura de cubos",k:'img',src:'media/23.jpg',th:'media/t/23.jpg',d:["Escultura colgante de cubos con LED RGB y barras de luz, en una sala ambientada como bosque.", "Hanging cube sculpture with RGB LEDs and light bars, in a room dressed as a forest.", "RGB LEDとライトバーを備えた吊り下げ式キューブ彫刻。森をイメージした空間に設置。", "悬挂的立方体雕塑,配有 RGB LED 和灯条,置于布置成森林的展厅中。", "Hängende Würfelskulptur mit RGB-LEDs und Lichtleisten in einem als Wald gestalteten Raum."]},
+  {t:"Escultura de cubos en sala",k:'vid',src:'media/v/v06.mp4',th:'media/t/v06.jpg',d:["La escultura de cubos encendida en el bosque escenográfico.", "The cube sculpture lit up in the forest set.", "森のセットで点灯したキューブ彫刻。", "立方体雕塑在森林布景中亮起。", "Die Würfelskulptur leuchtet im Wald-Setting."]},
+  {t:"Video mapping en sala",k:'img',src:'media/02.jpg',th:'media/t/02.jpg',d:["Proyección envolvente sobre los muros de una sala durante un concierto.", "Immersive projection across the walls of a hall during a concert.", "コンサート中、ホールの壁一面に投影した没入型プロジェクション。", "音乐会期间投射在整个大厅墙面上的沉浸式投影。", "Immersive Projektion über die Wände eines Saals während eines Konzerts."]},
+  {t:"Esfera de luz al aire libre",k:'vid',src:'media/v/v09.mp4',th:'media/t/v09.jpg',d:["Esfera proyectada frente al público en un evento nocturno.", "A sphere projected in front of the crowd at a night event.", "夜のイベントで観客の前に投影した球体。", "夜间活动中投射在观众面前的球体。", "Eine Kugel, vor dem Publikum projiziert, bei einem Nachtevent."]},
+  {t:"Proyección sobre andamio",k:'img',src:'media/03.jpg',th:'media/t/03.jpg',d:["Andamio cubierto de telas como pantalla para una performance.", "Scaffolding wrapped in fabric as a screen for a performance.", "布で覆った足場をパフォーマンスのスクリーンに。", "用布料包裹的脚手架作为表演的投影幕。", "Mit Stoff bespanntes Gerüst als Leinwand für eine Performance."]},
+  {t:"Live A/V: tubos y proyección",k:'img',src:'media/04.jpg',th:'media/t/04.jpg',d:["Tubos de luz sobre trípodes sincronizados con visuales en vivo.", "Light tubes on tripods synced with live visuals.", "三脚に立てたライトチューブをライブ映像と同期。", "三脚架上的灯管与现场视觉同步。", "Leuchtröhren auf Stativen, synchron zu Live-Visuals."]},
+  {t:"Equis de luz",k:'img',src:'media/20.jpg',th:'media/t/20.jpg',d:["Cuatro tubos en equis sobre cortinas de PVC amarillo, controlados en vivo desde el computador.", "Four tubes in an X over yellow PVC curtains, controlled live from a laptop.", "黄色いPVCカーテンの上にX字に配した4本のチューブ。ノートPCからライブ制御。", "黄色 PVC 帘幕上呈 X 形的四根灯管,由电脑现场控制。", "Vier Röhren als X vor gelben PVC-Vorhängen, live vom Laptop gesteuert."]},
+  {t:"Matriz de luz en escenario",k:'vid',src:'media/v/v07.mp4',th:'media/t/v07.jpg',d:["Grilla de cuadrados de luz animada detrás de la banda.", "Animated grid of light squares behind the band.", "バンドの背後でアニメーションする光の四角のグリッド。", "乐队身后由光方块组成的动态网格。", "Animiertes Raster aus Lichtquadraten hinter der Band."]},
+  {t:"Visuales para DJ set I",k:'img',src:'media/05.jpg',th:'media/t/05.jpg',d:["Visuales geométricos en pantallas para un DJ set en The Loft.", "Geometric visuals on screens for a DJ set at The Loft.", "The LoftでのDJセットのための幾何学的な映像。", "The Loft DJ 演出中屏幕上的几何视觉。", "Geometrische Visuals auf Screens für ein DJ-Set im The Loft."]},
+  {t:"Visuales para DJ set II",k:'img',src:'media/06.jpg',th:'media/t/06.jpg',d:["Líneas de luz detrás de la cabina en The Loft.", "Lines of light behind the booth at The Loft.", "The Loftのブース背後に走る光のライン。", "The Loft DJ 台后方的光线。", "Lichtlinien hinter dem DJ-Pult im The Loft."]},
+  {t:"Tubos y cabezas móviles",k:'vid',src:'media/v/v04.mp4',th:'media/t/v04.jpg',d:["Los tubos sincronizados con la iluminación del escenario.", "The tubes synced with the stage lighting.", "ステージ照明と同期したチューブ。", "与舞台灯光同步的灯管。", "Die Röhren synchron mit dem Bühnenlicht."]},
+  {t:"Escenario de festival",k:'img',src:'media/07.jpg',th:'media/t/07.jpg',d:["Pantallas y estructuras de luz para un concierto masivo.", "Screens and light structures for a large concert.", "大規模コンサートのためのスクリーンと光の構造物。", "大型演唱会的屏幕与灯光结构。", "Screens und Lichtstrukturen für ein großes Konzert."]},
+  {t:"Escenario de día",k:'img',src:'media/08.jpg',th:'media/t/08.jpg',d:["Visuales de color en pantallas para un show diurno.", "Colorful visuals on screens for a daytime show.", "昼間のライブのためのカラフルな映像。", "白天演出屏幕上的彩色视觉。", "Farbige Visuals auf Screens für eine Show bei Tag."]},
+  {t:"Escenario con estructura de luz",k:'img',src:'media/21.jpg',th:'media/t/21.jpg',d:["Estructura de tubos al fondo del escenario, entre cabezas móviles y gobos.", "Tube structure at the back of the stage, among moving heads and gobos.", "ムービングヘッドとゴボの間、ステージ奥に組んだチューブの構造物。", "舞台后方的灯管结构,周围是摇头灯和图案灯。", "Röhrenstruktur im Bühnenhintergrund, zwischen Moving Heads und Gobos."]},
+  {t:"Prueba de escenario",k:'vid',src:'media/v/v01.mp4',th:'media/t/v01.jpg',d:["Primer encendido de los tubos sobre el escenario vacío.", "First power-up of the tubes on the empty stage.", "空のステージでチューブを初点灯。", "空舞台上灯管的首次点亮。", "Erstes Einschalten der Röhren auf der leeren Bühne."]},
+  {t:"Paneles de luz",k:'img',src:'media/09.jpg',th:'media/t/09.jpg',d:["Escalera de luz y pantallas detrás de la banda.", "Light ladder and screens behind the band.", "バンドの背後に光のラダーとスクリーン。", "乐队身后的灯光梯架与屏幕。", "Lichtleiter und Screens hinter der Band."]},
+  {t:"Show en vivo",k:'img',src:'media/10.jpg',th:'media/t/10.jpg',d:["Estructura de luz central en un escenario iluminado en morado.", "Central light structure on a purple-lit stage.", "紫に照らされたステージ中央の光の構造物。", "紫色灯光舞台中央的灯光结构。", "Zentrale Lichtstruktur auf einer lila beleuchteten Bühne."]},
+  {t:"Set de rodaje con barras de luz",k:'vid',src:'media/v/v13.mp4',th:'media/t/v13.jpg',d:["Set con auto y barras de luz programadas para un comercial.", "Set with a car and programmed light bars for a commercial.", "広告撮影のための車とプログラムされたライトバーのセット。", "为广告拍摄搭建的汽车与可编程灯条布景。", "Set mit Auto und programmierten Lichtleisten für einen Werbespot."]},
+  {t:"Set de rodaje en rojo",k:'vid',src:'media/v/v15.mp4',th:'media/t/v15.jpg',d:["El set completo con la luz en rojo.", "The full set with the lights in red.", "赤い照明のセット全景。", "红色灯光下的完整布景。", "Das ganze Set in rotem Licht."]},
+  {t:"Rodaje: grúa y luces",k:'vid',src:'media/v/v12.mp4',th:'media/t/v12.jpg',d:["Rodaje con grúa bajo un techo de barras de luz.", "Shooting with a crane under a ceiling of light bars.", "ライトバーの天井の下、クレーンでの撮影。", "在灯条天花下用摇臂拍摄。", "Dreh mit Kran unter einer Decke aus Lichtleisten."]},
+  {t:"Control en rodaje",k:'vid',src:'media/v/v14.mp4',th:'media/t/v14.jpg',d:["Controlando las barras de luz desde el computador durante el rodaje.", "Controlling the light bars from a laptop during the shoot.", "撮影中にノートPCからライトバーを制御。", "拍摄期间用电脑控制灯条。", "Steuerung der Lichtleisten vom Laptop während des Drehs."]},
+  {t:"Live A/V en sala",k:'img',src:'media/11.jpg',th:'media/t/11.jpg',d:["Tubos de luz y proyección acompañando un set en vivo.", "Light tubes and projection accompanying a live set.", "ライブセットに合わせたライトチューブと投影。", "灯管与投影伴随现场演出。", "Leuchtröhren und Projektion begleiten ein Live-Set."]},
+  {t:"Montaje en The Loft",k:'img',src:'media/12.jpg',th:'media/t/12.jpg',d:["Instalación lista antes de la función: tubos, televisores y consola.", "The setup before the show: tubes, TVs and control desk.", "本番前のセットアップ:チューブ、テレビ、コンソール。", "演出前的布置:灯管、电视和控制台。", "Der Aufbau vor der Show: Röhren, Fernseher und Pult."]},
+  {t:"Instalación de piso",k:'img',src:'media/13.jpg',th:'media/t/13.jpg',d:["Líneas de neón en zigzag sobre el suelo.", "Zigzag neon lines laid on the floor.", "床に敷いたジグザグのネオンライン。", "铺在地面上的之字形霓虹灯线。", "Zickzack-Neonlinien auf dem Boden."]},
+  {t:"Tubos de luz en piso",k:'vid',src:'media/v/v10.mp4',th:'media/t/v10.jpg',d:["Secuencia de luz recorriendo tubos dispuestos en el suelo.", "A light sequence running through tubes laid on the floor.", "床に並べたチューブを走る光のシーケンス。", "光的序列在铺于地面的灯管间流动。", "Eine Lichtsequenz läuft durch am Boden liegende Röhren."]},
+  {t:"Neón flexible RGB",k:'vid',src:'media/v/v11.mp4',th:'media/t/v11.jpg',d:["Prueba de neón flexible direccionable con colores en movimiento.", "Test of addressable flexible neon with moving colors.", "色が流れるアドレス指定可能なフレキシブルネオンのテスト。", "可寻址柔性霓虹灯的流动色彩测试。", "Test von adressierbarem Flex-Neon mit wandernden Farben."]},
+  {t:"Tubos RGB",k:'img',src:'media/14.jpg',th:'media/t/14.jpg',d:["Prueba de tubos RGB controlados desde el computador.", "Test of RGB tubes controlled from a laptop.", "ノートPCから制御するRGBチューブのテスト。", "用电脑控制的 RGB 灯管测试。", "Test von RGB-Röhren, gesteuert vom Laptop."]},
+  {t:"Montaje de andamio",k:'img',src:'media/15.jpg',th:'media/t/15.jpg',d:["La estructura de noche, antes de la proyección.", "The structure at night, before the projection.", "投影前の夜の構造物。", "投影前夜晚的结构。", "Die Struktur bei Nacht, vor der Projektion."]},
+  {t:"Tubos en taller",k:'img',src:'media/16.jpg',th:'media/t/16.jpg',d:["Tubos LED con su cableado, listos para el montaje.", "LED tubes with their wiring, ready for setup.", "配線済みのLEDチューブ、設営前。", "接好线的 LED 灯管,准备安装。", "LED-Röhren mit Verkabelung, bereit für den Aufbau."]},
+  {t:"Prueba de tubo",k:'img',src:'media/17.jpg',th:'media/t/17.jpg',d:["Primer tubo encendido en el taller.", "The first tube lit up in the workshop.", "工房で最初に点灯したチューブ。", "工作室里第一根点亮的灯管。", "Die erste leuchtende Röhre in der Werkstatt."]},
+  {t:"Construcción de estructuras",k:'img',src:'media/18.jpg',th:'media/t/18.jpg',d:["Armando los marcos de luz en el taller.", "Building the light frames in the workshop.", "工房で光のフレームを組み立て中。", "在工作室组装灯光框架。", "Aufbau der Lichtrahmen in der Werkstatt."]},
+  {t:"Escultura de cubos: render",k:'img',src:'media/22.jpg',th:'media/t/22.jpg',d:["Modelo 3D de la escultura de cubos antes de construirla.", "3D model of the cube sculpture before it was built.", "制作前のキューブ彫刻の3Dモデル。", "立方体雕塑建造前的 3D 模型。", "3D-Modell der Würfelskulptur vor dem Bau."]},
+  {t:"Cubos LED: prototipo",k:'vid',src:'media/v/v05.mp4',th:'media/t/v05.jpg',d:["Prueba de los módulos de cubos con LED antes del montaje.", "Testing the LED cube modules before installation.", "設置前のLEDキューブモジュールのテスト。", "安装前测试 LED 立方体模块。", "Test der LED-Würfelmodule vor der Installation."]},
+  {t:"Controlador de matriz",k:'vid',src:'media/v/v02.mp4',th:'media/t/v02.jpg',d:["Controlador de botones en grilla para disparar las luces.", "Grid button controller used to trigger the lights.", "照明をトリガーするグリッド型ボタンコントローラー。", "用于触发灯光的网格按钮控制器。", "Raster-Controller mit Tasten zum Auslösen der Lichter."]},
+  {t:"Patch de control",k:'vid',src:'media/v/v03.mp4',th:'media/t/v03.jpg',d:["Programación del patch que traduce notas MIDI en canales de luz.", "Programming the patch that turns MIDI notes into light channels.", "MIDIノートを照明チャンネルに変換するパッチのプログラミング。", "编写把 MIDI 音符转为灯光通道的补丁程序。", "Programmierung des Patches, der MIDI-Noten in Lichtkanäle übersetzt."]},
+  {t:"Visual generativo",k:'vid',src:'media/v/v08.mp4',th:'media/t/v08.jpg',d:["Visual en tiempo real en desarrollo.", "Real-time visual in development.", "開発中のリアルタイム映像。", "正在开发的实时视觉。", "Echtzeit-Visual in Entwicklung."]},
+  {t:"Electrónica de control",k:'img',src:'media/19.jpg',th:'media/t/19.jpg',d:["Fuentes, placas de relés y Arduino para controlar las luces.", "Power supplies, relay boards and Arduino to drive the lights.", "照明を制御する電源、リレーボード、Arduino。", "驱动灯光的电源、继电器板和 Arduino。", "Netzteile, Relaisplatinen und Arduino zur Lichtsteuerung."]}
+ ]},
+ code:{n:["Vibecoding", "Vibecoding", "Vibecoding", "Vibecoding", "Vibecoding"],d:["Instrumentos, visuales y herramientas programadas. Algunas se pueden tocar.", "Instruments, visuals and coded tools. Some are playable.", "楽器、ビジュアル、自作ツール。いくつかは実際に遊べます。", "乐器、视觉与编程工具,部分可以直接玩。", "Instrumente, Visuals und programmierte Tools. Manche sind spielbar."],items:[]}
+};
+{let g=0;for(const c of Object.values(CATS))for(const it of c.items)it.seed=g++*5+1}
+const MAIL='hola@naik.cl';
+const TRASH=[{t:'render_FINAL_v7.mp4',d:'tr0'},{t:'prompt_sin_negativos.mov',d:'tr1'}];
+const SKINS={matrix:1,ambar:1,papel:1,tinta:1,gameboy:1};const skN=k=>t('sk_'+k);
+const SW={matrix:['#000','#00ff41'],ambar:['#000','#ff9a1f'],papel:['#fff','#000'],tinta:['#000','#fff'],gameboy:['#8bac0f','#0f380f']};
+
+/* ===== preferencias ===== */
+const PREF=Object.assign({skin:'matrix',glitch:true,bg:'retícula',snd:true,view:'iconos',ca:true,lang:'auto'},LS.get('pref3',{}));
+LANG=PREF.lang==='auto'?detectLang():PREF.lang;
+let P={};
+function applyPrefs(){
+ document.documentElement.dataset.skin=PREF.skin;
+ const cs=getComputedStyle(document.documentElement);['bg','ink','g','g2','dim','line','win'].forEach(k=>P[k]=cs.getPropertyValue('--'+k).trim());
+ $('#rain').style.display=PREF.bg==='lluvia'&&!RM?'':'none';
+ $('#desk').classList.toggle('ret',PREF.bg==='retícula');
+ LS.set('pref3',PREF);
+ Object.keys(W).filter(id=>id.startsWith('f:')).forEach(id=>renderFolder(id.slice(2)));
+ if(W.opts)renderOpts();
+ if(VAPI)VAPI.render();
+}
+
+/* ===== sonidos ===== */
+let AC=null;const ac=()=>{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();AC.resume();return AC};
+function note(f,type,dur,vol,when){try{const a=ac(),o=a.createOscillator(),g=a.createGain(),fl=a.createBiquadFilter();
+ const t=when||a.currentTime;o.type=type;o.frequency.value=f;fl.type='lowpass';fl.frequency.setValueAtTime(type==='sine'?8000:2400,t);fl.frequency.exponentialRampToValueAtTime(300,t+dur);
+ g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(fl).connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.02)}catch(e){}}
+const sfx=n=>{if(!PREF.snd)return;if(n==='open')note(1320,'square',.05,.03);else if(n==='ping'){note(988,'sine',.15,.1);setTimeout(()=>note(1319,'sine',.25,.1),110)}else if(n==='buzz')for(let i=0;i<6;i++)note(70+i*8,'square',.08,.08,ac().currentTime+i*.07)};
+
+/* ===== íconos del escritorio ===== */
+const icoHTML=(sym,label,attr)=>`<button class="ico" ${attr}><svg><use href="#${sym}"/></svg><span>${esc(label)}</span></button>`;
+const DESK=()=>[...Object.entries(CATS).map(([k,c])=>['folder',L(c.n),'f:'+k]),['txt',t('meIco'),'me'],['mail',t('contact'),'contact'],['chat','Messenger','msn'],['opts',t('cpanel'),'opts']];
+const renderIcons=()=>{$('#icons').innerHTML=DESK().map(([s,l,o])=>icoHTML(s,l,`data-open="${o}"`)).join('')};renderIcons();
+let POS=LS.get('pos3',{});
+const NF=Object.keys(CATS).length;
+const defPos=i=>{if(i<NF){const pr=Math.max(1,Math.floor((innerWidth-200)/104));return{x:32+(i%pr)*104,y:28+Math.floor(i/pr)*100}}return{x:innerWidth-120,y:28+(i-NF)*92}};
+function placeIcons(reset){if(reset)POS={};$$('#icons .ico').forEach((b,i)=>{const p=POS[b.dataset.open]||defPos(i);b.style.left=p.x+'px';b.style.top=p.y+'px'});if(reset)LS.set('pos3',POS)}
+addEventListener('resize',()=>placeIcons());
+placeIcons();
+
+/* ===== ventanas ===== */
+let Z=10,N=0;const W={};
+function openWin(id,title,html,o={}){
+ if(W[id]){focus(W[id]);if(W[id].classList.contains('shade'))W[id].classList.remove('shade');return W[id]}
+ const el=document.createElement('section');el.className='win '+(o.cls||'');el.dataset.id=id;el.title2=title;
+ const w=Math.min(o.w||520,innerWidth-14);el.style.width=w+'px';
+ el.style.left=(o.x??Math.max(4,Math.min(140+(N%6)*34,innerWidth-w-10)))+'px';el.style.top=(innerWidth<=700?36:(o.y??(150+(N%6)*28)))+'px';N++;fitH(el);
+ el.innerHTML=`<div class="tb"><button class="x" aria-label="${t('closeA')}"></button><span class="t">${esc(title)}</span><button class="s" aria-label="${t('shadeA')}"></button><button class="z" aria-label="${t('zoomA')}"></button></div><div class="wb">${html}</div>${o.st?`<div class="st"><span>${esc(o.st)}</span><span>NAIK.OS</span></div>`:''}`;
+ $('#desk').appendChild(el);W[id]=el;el.clean=[];
+ el.addEventListener('pointerdown',()=>focus(el));
+ el.querySelector('.x').onclick=()=>closeWin(id);
+ el.querySelector('.s').onclick=()=>el.classList.toggle('shade');
+ el.querySelector('.tb').ondblclick=e=>{if(!e.target.closest('button'))el.classList.toggle('shade')};
+ el.querySelector('.z').onclick=()=>{if(el.max){Object.assign(el.style,el.max);el.max=null}else{el.max={left:el.style.left,top:el.style.top,width:el.style.width};Object.assign(el.style,{left:'4px',top:'40px',width:(innerWidth-14)+'px'})}};
+ drag(el,el.querySelector('.tb'));focus(el);sfx('open');o.init&&o.init(el);return el;
+}
+function fitH(el){el.style.maxHeight=Math.max(200,innerHeight-parseFloat(el.style.top)-14)+'px'}
+function focus(el){$$('.win.front').forEach(w=>w.classList.remove('front'));el.classList.add('front');el.style.zIndex=++Z}
+function closeWin(id){const el=W[id];if(!el)return;el.clean.forEach(f=>f());el.remove();delete W[id]}
+function drag(el,h){let sx,sy,ox,oy;
+ h.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;h.setPointerCapture(e.pointerId)});
+ h.addEventListener('pointermove',e=>{if(!h.hasPointerCapture(e.pointerId))return;
+  el.style.left=Math.max(-el.offsetWidth+80,Math.min(innerWidth-80,ox+e.clientX-sx))+'px';el.style.top=Math.max(30,Math.min(innerHeight-30,oy+e.clientY-sy))+'px';fitH(el)})}
+function dialog(msg,title='NAIK.OS'){$('#desk').scrollTop=0;const d=document.createElement('div');d.className='dlg';d.innerHTML=`<div role="alertdialog"><h2>${esc(title)}</h2><p>${esc(msg)}</p><button class="btn">OK</button></div>`;document.body.appendChild(d);const b=d.querySelector('button');b.focus();b.onclick=()=>d.remove();sfx('open')}
+
+/* ===== carpetas ===== */
+const EXT={img:'.png',vid:'.mov',app:'.app'},TYP={img:'img',vid:'vid',app:'app'},TAG={img:'IMG',vid:'VID',app:'APP'};
+const fname=it=>it.t+(it.src&&it.k==='img'?'.jpg':EXT[it.k]);
+const pad=n=>String(n).padStart(2,'0');
+function folderHTML(k){const c=CATS[k];
+ const head=`<header class="fh"><div><h2>${esc(L(c.n))}</h2><p>${esc(L(c.d))}</p></div><span class="n">${pad(c.items.length)}</span></header>`;
+ return head+(!c.items.length?`<p class="note">${t('emptyF')}</p>`:PREF.view==='lista'
+  ?`<table class="list"><thead><tr><th>${t('name')}</th><th>${t('type')}</th><th>${t('client')}</th><th>${t('year')}</th></tr></thead><tbody>${c.items.map((it,i)=>`<tr class="li" data-it="${k}:${i}" tabindex="0"><td>${esc(fname(it))}</td><td>${t(TYP[it.k])}</td><td>${esc(clx(it.cl)||'—')}</td><td>${esc(it.y||'—')}</td></tr>`).join('')}</tbody></table>`
+  :`<div class="cards">${c.items.map((it,i)=>`<button class="card" data-it="${k}:${i}"><span class="th">${it.src?`<img src="${esc(it.th||it.src)}" alt="" loading="lazy">`:'<canvas width="240" height="180"></canvas>'}<span class="tag">${TAG[it.k]}</span></span><b>${esc(it.t)}</b><small>${esc([clx(it.cl),it.y].filter(Boolean).join(' · ')||t('img'))}</small></button>`).join('')}</div>`)}
+function drawThumbs(el){el.querySelectorAll('.card').forEach(b=>{const[k,i]=b.dataset.it.split(':'),it=CATS[k].items[+i],cv=b.querySelector('canvas');if(!cv)return;drawSig(cv.getContext('2d'),240,180,it.seed,120+it.seed*53,'','')})}
+window.__folder=k=>folder(k);
+function folder(k){openWin('f:'+k,L(CATS[k].n),folderHTML(k),{w:Math.min(720,innerWidth-40),x:Math.max(24,innerWidth/2-360+Object.keys(W).length*24),y:Math.min(150,innerHeight*.17)+Object.keys(W).length*20,st:t('items',CATS[k].items.length),init:drawThumbs})}
+function renderFolder(k){const w=W['f:'+k];if(w){w.querySelector('.wb').innerHTML=folderHTML(k);drawThumbs(w)}}
+
+/* ===== señal procedural (placeholder hasta que cargues tus archivos) ===== */
+function drawSig(x,w,h,seed,t,label,status){
+ x.fillStyle=P.bg;x.fillRect(0,0,w,h);x.strokeStyle=P.g;x.fillStyle=P.g;x.lineWidth=1;const mode=seed%3;
+ if(mode===0){x.beginPath();x.arc(w*.5,h*.6,h*.28,Math.PI,0);x.stroke();x.globalAlpha=.4;
+  for(let i=0;i<12;i++){const yy=h*.6+((i*i*1.6+t*.4)%(h*.4));x.beginPath();x.moveTo(0,yy);x.lineTo(w,yy);x.stroke()}
+  for(let i=-10;i<=10;i++){x.beginPath();x.moveTo(w/2+i*8,h*.6);x.lineTo(w/2+i*60,h);x.stroke()}x.globalAlpha=1}
+ else if(mode===1){for(let i=0;i<40;i++){const v=Math.abs(Math.sin(i*.4+t*.06+seed)*Math.cos(i*.13+t*.03));x.fillStyle=i%2?P.g:P.g2;x.fillRect(i*w/40+1,h-v*h*.8,w/40-2,v*h*.8)}}
+ else{x.globalAlpha=.35;for(let i=0;i<26;i++){const a=i*2.4+t*.01+seed,r=h*.18+Math.sin(t*.02+i)*h*.12;x.fillStyle=i%3?P.g:P.g2;x.beginPath();x.arc(w/2+Math.cos(a)*r*1.6,h/2+Math.sin(a*1.3)*r,(8+i%5*3)*w/320,0,7);x.fill()}x.globalAlpha=1}
+ x.globalAlpha=.25;x.fillStyle=P.bg;for(let y=0;y<h;y+=2)x.fillRect(0,y,w,1);x.globalAlpha=1;
+ if(label){x.font=Math.round(w/32)+'px Silkscreen';x.fillStyle=P.g;x.fillText(label.toUpperCase(),w/40,w/20)}
+ if(status){x.font=Math.round(w/32)+'px Silkscreen';x.fillStyle=P.g;x.fillText(status,w/40,h-w/40)}
+}
+function preview(cv,seed,label,el){
+ const x=cv.getContext('2d');let t=0,raf;cv.width=320;cv.height=180;
+ const loop=()=>{t++;drawSig(x,320,180,seed,t,label,'> PREVIEW');if(Math.random()<.006){const yy=Math.random()*180,hh=4+Math.random()*20;x.drawImage(cv,0,yy,320,hh,(Math.random()-.5)*40,yy,320,hh)}raf=requestAnimationFrame(loop)};
+ loop();el.clean.push(()=>cancelAnimationFrame(raf));
+}
+const still=(cv,seed,label)=>{cv.width=cv.width||480;cv.height=Math.round(cv.width*9/16);drawSig(cv.getContext('2d'),cv.width,cv.height,seed,120+seed*53,label,'')};
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const PLAY='▶︎',PAUSE='❚❚';
+
+function openItem(k,i){
+ const it=CATS[k].items[i];
+ if(it.demo)return openDemo(it,`i:${k}:${i}`);
+ if(it.src&&(it.k==='img'||it.k==='vid'))return openViewer(k,i);
+ openPlayer(Math.max(0,PL.findIndex(v=>v.k===k&&v.i===i)));
+}
+
+/* ===== visor: imágenes y videos de todas las carpetas ===== */
+const IMGS=[];Object.entries(CATS).forEach(([k,c])=>c.items.forEach((it,i)=>{if((it.k==='img'||it.k==='vid')&&it.src)IMGS.push({k,i,it,src:it.src,seed:it.seed})}));
+let VAPI=null;
+function openViewer(k,i,force){
+ let idx=force??Math.max(0,IMGS.findIndex(v=>v.k===k&&v.i===i));
+ if(W.viewer){focus(W.viewer);VAPI.go(idx,true);return}
+ openWin('viewer',t('viewerT'),`<div class="scr"><canvas width="640"></canvas><img alt="" hidden><video playsinline controls hidden></video><button class="arr l" aria-label="${t('prev')}">◀&#xFE0E;</button><button class="arr r" aria-label="${t('next')}">▶&#xFE0E;</button></div>
+  <div class="strip"><span class="cnt"></span><div class="thumbs"></div></div>
+  <div class="cols"><div class="info"></div><div class="side"><div class="pr"></div><div class="row" style="gap:8px"><button class="btn toP" hidden>${t('openPlayer')}</button><label class="btn" style="display:inline-block">${t('addImgs')}<input type="file" accept="image/*,video/*" multiple hidden></label></div><p class="note" style="margin-top:10px">${t('navHint')}</p></div></div>`,
+ {w:Math.min(860,innerWidth-40),x:Math.max(24,innerWidth/2-400),y:Math.min(132,innerHeight*.15),st:t('viewer'),init(el){
+  const cv=el.querySelector('canvas'),img=el.querySelector('.scr img'),vid=el.querySelector('.scr video'),th=el.querySelector('.thumbs'),info=el.querySelector('.info'),toP=el.querySelector('.toP');
+  const thumbs=()=>{th.innerHTML=IMGS.map((v,j)=>`<button data-j="${j}" aria-label="${esc(v.it.t)}">${v.src?`<img src="${esc(v.it.th||v.src)}" alt="" loading="lazy">`:'<canvas width="176"></canvas>'}${v.it.k==='vid'?'<span class="vt">▶&#xFE0E;</span>':''}</button>`).join('');th.querySelectorAll('canvas').forEach(c2=>{const v=IMGS[+c2.parentNode.dataset.j];still(c2,v.seed,'')})};
+  const render=()=>{const c=IMGS[idx];if(!c)return;const it=c.it,isV=it.k==='vid';
+   vid.pause();
+   if(isV){img.hidden=true;cv.hidden=true;vid.hidden=false;if(vid.getAttribute('src')!==c.src){vid.src=c.src;vid.poster=it.th||''}vid.play().catch(()=>{})}
+   else{vid.hidden=true;vid.removeAttribute('src');vid.load();if(c.src){img.src=c.src;img.hidden=false;cv.hidden=true}else{img.hidden=true;cv.hidden=false;still(cv,c.seed,it.t)}}
+   const fol=c.k?L(CATS[c.k].n):t('localFile');
+   el.querySelector('.cnt').textContent=pad(idx+1)+' / '+pad(IMGS.length);el.title2=fol+' — '+fname(it);el.querySelector('.tb .t').textContent=el.title2;
+   info.innerHTML=`<h3>${esc(fol)} · ${t(it.k)}</h3><h2>${esc(it.t)}</h2><p>${esc(L(it.d))}</p><dl class="meta">${it.cl?`<dt>${t('client')}</dt><dd>${esc(clx(it.cl))}</dd>`:''}${it.y?`<dt>${t('year')}</dt><dd>${esc(it.y)}</dd>`:''}${it.tools?`<dt>${t('tools')}</dt><dd>${esc(it.tools)}</dd>`:''}</dl>`;
+   el.querySelector('.pr').innerHTML=it.p?`<h3>${t('prompt')}</h3><div class="prompt">${esc(it.p)}</div>`:'';
+   toP.hidden=!(isV&&c.k);
+   if(th.children.length!==IMGS.length)thumbs();
+   [...th.children].forEach((b,j)=>b.classList.toggle('on',j===idx));
+   {const o=th.children[idx];if(o)th.scrollLeft=o.offsetLeft-th.clientWidth/2+o.offsetWidth/2}};
+  const go=(j,quiet)=>{idx=(j+IMGS.length)%IMGS.length;render();if(!quiet)sfx('open')};
+  VAPI={go,render:()=>{thumbs();render()},idx:()=>idx,prev:()=>go(idx-1),next:()=>go(idx+1)};el.clean.push(()=>{vid.pause();VAPI=null});
+  el.querySelector('.arr.l').onclick=VAPI.prev;el.querySelector('.arr.r').onclick=VAPI.next;
+  toP.onclick=()=>{const c=IMGS[idx];vid.pause();openPlayer(PL.findIndex(v=>v.k===c.k&&v.i===c.i))};
+  th.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.j)};
+  let sx=null;const scr=el.querySelector('.scr');scr.onpointerdown=e=>{if(!e.target.closest('.arr')&&e.target!==vid)sx=e.clientX};scr.onpointerup=e=>{if(sx!=null&&Math.abs(e.clientX-sx)>40)(e.clientX<sx?VAPI.next:VAPI.prev)();sx=null};
+  el.querySelector('input').onchange=e=>{const fs=[...e.target.files].filter(f=>/^(image|video)\//.test(f.type));if(!fs.length)return;const first=IMGS.length;
+   fs.forEach(f=>{const u=URL.createObjectURL(f);IMGS.push({src:u,seed:0,it:{t:f.name.replace(/\.[^.]+$/,''),k:f.type.startsWith('video')?'vid':'img',cl:'__local',d:'__localDesc'}})});go(first)};
+  thumbs();render();
+ }});
+}
+
+/* ===== reproductor con playlist ===== */
+const PL=[];Object.entries(CATS).forEach(([k,c])=>c.items.forEach((it,i)=>{if(it.k==='vid')PL.push({k,i,it,src:it.src,seed:it.seed,dur:it.src?0:14+(it.seed*7)%16})}));
+const LOOPS={off:'loopoff',all:'loopall',one:'loopone'};
+let PAPI=null;
+function openPlayer(start){
+ if(W.player){focus(W.player);PAPI.load(start,true);return}
+ openWin('player',t('player'),`<div class="scr"><canvas width="640" height="360"></canvas><video playsinline hidden></video></div>
+  <div class="pb seek" role="slider" aria-label="${t('position')}"><i></i></div>
+  <div class="ctl"><div class="grp"><button class="btn prev" aria-label="${t('prev')}">|◀&#xFE0E;</button><button class="btn pp" aria-label="${t('play')}">${PLAY}</button><button class="btn nx" aria-label="${t('next')}">▶&#xFE0E;|</button></div>
+   <span class="time">00:00 / 00:00</span><span class="sp"></span>
+   <div class="grp"><button class="btn lp">${t(LOOPS.off)}</button><button class="btn sh">${t('shuffle')}</button><button class="btn mu">${t('sound')}</button><button class="btn fs" aria-label="${t('fullscreen')}">[ ]</button></div></div>
+  <div class="cols"><div class="info"></div><div><h3>${t('playlist')}</h3><ol class="pl"></ol>
+  <label class="btn" style="display:inline-block">${t('addVids')}<input type="file" accept="video/*" multiple hidden></label></div></div>`,
+ {w:Math.min(860,innerWidth-40),x:Math.max(24,innerWidth/2-420),y:Math.min(140,innerHeight*.15),st:'NAIK Player',init(el){
+  const cv=el.querySelector('canvas'),x=cv.getContext('2d'),vid=el.querySelector('video'),bar=el.querySelector('.seek i'),tm=el.querySelector('.time'),pp=el.querySelector('.pp'),lp=el.querySelector('.lp'),sh=el.querySelector('.sh'),mu=el.querySelector('.mu'),pl=el.querySelector('.pl'),info=el.querySelector('.info');
+  const S={idx:0,playing:false,loop:'off',shuf:false,ft:0,muted:false};let raf,last=performance.now();
+  const cur=()=>PL[S.idx];
+  const list=()=>{pl.innerHTML=PL.map((v,j)=>`<li class="${j===S.idx?'on':''}"><button data-j="${j}"><span class="n">${pad(j+1)}</span><span>${esc(v.it.t)}</span><span class="d">${v.src&&!v.dur?'--:--':fmt(v.dur)}</span></button></li>`).join('');{const o=pl.querySelector('.on');if(o&&(o.offsetTop<pl.scrollTop||o.offsetTop+o.offsetHeight>pl.scrollTop+pl.clientHeight))pl.scrollTop=o.offsetTop-pl.clientHeight/2}};
+  const setPlaying=v=>{S.playing=v;pp.textContent=v?PAUSE:PLAY;pp.setAttribute('aria-label',t(v?'pause':'play'))};
+  const load=(j,auto)=>{S.idx=(j+PL.length)%PL.length;const c=cur();S.ft=0;
+   if(c.src){vid.hidden=false;cv.hidden=true;vid.src=c.src;vid.muted=S.muted;vid.currentTime=0;if(auto)vid.play().catch(()=>setPlaying(false));setPlaying(auto)}
+   else{vid.pause();vid.removeAttribute('src');vid.load();vid.hidden=true;cv.hidden=false;setPlaying(auto)}
+   const it=c.it;info.innerHTML=`<h2>${esc(it.t)}</h2><p>${esc(L(it.d))}</p><dl class="meta">${it.cl?`<dt>${t('client')}</dt><dd>${esc(clx(it.cl))}</dd>`:''}${it.y?`<dt>${t('year')}</dt><dd>${esc(it.y)}</dd>`:''}${it.tools?`<dt>${t('tools')}</dt><dd>${esc(it.tools)}</dd>`:''}</dl>`;
+   el.title2=t('player')+' — '+it.t;list();requestAnimationFrame(()=>{const o=pl.querySelector('.on');if(o)pl.scrollTop=o.offsetTop-pl.clientHeight/2})};
+  const next=auto=>{if(S.shuf&&PL.length>1){let j;do j=Math.floor(Math.random()*PL.length);while(j===S.idx);return load(j,true)}
+   if(S.idx+1>=PL.length&&auto&&S.loop!=='all'){setPlaying(false);if(cur().src)vid.pause();else S.ft=cur().dur;return}load(S.idx+1,true)};
+  const prev=()=>{const t=cur().src?vid.currentTime:S.ft;if(t>3){if(cur().src)vid.currentTime=0;else S.ft=0}else load(S.idx-1,true)};
+  const ended=()=>{if(S.loop==='one'){if(cur().src){vid.currentTime=0;vid.play()}else S.ft=0}else next(true)};
+  const toggle=()=>{const c=cur();if(c.src){vid.paused?vid.play().catch(()=>{}):vid.pause()}else{if(!S.playing&&S.ft>=c.dur)S.ft=0;setPlaying(!S.playing)}};
+  vid.onplay=()=>setPlaying(true);vid.onpause=()=>{if(!vid.ended)setPlaying(false)};vid.onended=ended;
+  vid.onloadedmetadata=()=>{if(!cur().dur){cur().dur=vid.duration;list()}};
+  pp.onclick=toggle;el.querySelector('.nx').onclick=()=>next(false);el.querySelector('.prev').onclick=prev;
+  lp.onclick=()=>{S.loop={off:'all',all:'one',one:'off'}[S.loop];lp.textContent=t(LOOPS[S.loop]);lp.classList.toggle('on',S.loop!=='off')};
+  sh.onclick=()=>{S.shuf=!S.shuf;sh.classList.toggle('on',S.shuf)};
+  mu.onclick=()=>{S.muted=!S.muted;vid.muted=S.muted;mu.textContent=t(S.muted?'muted':'sound');mu.classList.toggle('on',S.muted)};
+  el.querySelector('.fs').onclick=()=>{const t=el.querySelector('.scr');try{(t.requestFullscreen||t.webkitRequestFullscreen).call(t)?.catch?.(()=>{})}catch(e){}};
+  el.querySelector('.seek').onclick=e=>{const r=e.currentTarget.getBoundingClientRect(),f=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));if(cur().src){if(vid.duration)vid.currentTime=f*vid.duration}else S.ft=f*cur().dur};
+  pl.onclick=e=>{const b=e.target.closest('button');if(b)load(+b.dataset.j,true)};
+  el.querySelector('input').onchange=e=>{const fs=[...e.target.files].filter(f=>f.type.startsWith('video'));if(!fs.length)return;const first=PL.length;
+   fs.forEach(f=>{const u=URL.createObjectURL(f);PL.push({src:u,dur:0,seed:0,it:{t:f.name.replace(/\.[^.]+$/,''),cl:'__local',d:'__localDesc'}})});load(first,true)};
+  const loop=now=>{const dt=Math.min(.1,(now-last)/1000);last=now;const c=cur();
+   if(c.src){const d=vid.duration||0;bar.style.width=(d?vid.currentTime/d*100:0)+'%';tm.textContent=fmt(vid.currentTime)+' / '+fmt(d)}
+   else{if(S.playing){S.ft+=dt;if(S.ft>=c.dur){S.ft=c.dur;ended()}}
+    drawSig(x,640,360,c.seed,S.ft*60,c.it.t,S.playing?'> '+fmt(S.ft):t('paused'));bar.style.width=(S.ft/c.dur*100)+'%';tm.textContent=fmt(S.ft)+' / '+fmt(c.dur)}
+   raf=requestAnimationFrame(loop)};
+  raf=requestAnimationFrame(loop);
+  PAPI={load,toggle,idx:()=>S.idx,next:()=>next(false),prev};el.clean.push(()=>{cancelAnimationFrame(raf);vid.pause();PAPI=null});
+  load(start,true);
+ }});
+}
+
+/* ===== demos ===== */
+const SCALE=[55,65.41,73.42,82.41,98,110];
+function openDemo(it,id){
+ if(it.demo==='synth'){const rows=6;
+  openWin(id,'VIBEMACHINE.app',`<h2>VIBEMACHINE · web</h2><p class="note">${t('synthHint')}</p>
+   <div class="seq">${Array.from({length:rows*16},(_,j)=>`<b data-j="${j}"></b>`).join('')}</div>
+   <div class="row"><button class="btn go">▶ PLAY</button><button class="btn wv">SAW</button><button class="btn rnd">RANDOM</button><label>BPM <input type="range" min="80" max="170" value="124"></label></div>
+   <p class="note" style="margin-top:10px">${esc(L(it.d))}</p>`,{w:560,st:'Vibecoding',init(el){
+   const cells=[...el.querySelectorAll('.seq b')],on=new Set([80,83,54,88,42,91,30]);
+   const paint=()=>cells.forEach((c,j)=>c.classList.toggle('on',on.has(j)));paint();
+   let wave='sawtooth',step=0,timer=null;const bpm=el.querySelector('input');
+   el.querySelector('.seq').onclick=e=>{const j=+e.target.dataset.j;if(isNaN(j))return;on.has(j)?on.delete(j):on.add(j);paint();if(on.has(j))note(SCALE[rows-1-Math.floor(j/16)]*2,wave,.3,.18)};
+   const wv=el.querySelector('.wv');wv.onclick=()=>{wave=wave==='sawtooth'?'square':'sawtooth';wv.textContent=wave==='sawtooth'?'SAW':'SQR'};
+   el.querySelector('.rnd').onclick=()=>{on.clear();for(let s=0;s<16;s++)if(Math.random()<.5)on.add(Math.floor(Math.random()*rows)*16+s);paint()};
+   const run=()=>{cells.forEach(c=>c.classList.remove('ph'));for(let r=0;r<rows;r++){cells[r*16+step].classList.add('ph');if(on.has(r*16+step))note(SCALE[rows-1-r]*2,wave,.22,.2)}
+    if(step%4===0)note(48,'sine',.18,.5);step=(step+1)%16;timer=setTimeout(run,60000/bpm.value/4)};
+   const go=el.querySelector('.go');go.onclick=()=>{if(timer){clearTimeout(timer);timer=null;go.textContent='▶ PLAY';go.classList.remove('on')}else{ac();run();go.textContent='■ STOP';go.classList.add('on')}};
+   el.clean.push(()=>clearTimeout(timer));
+  }});
+ }else{
+  openWin(id,'submarino.toe',`<div class="scr" style="cursor:crosshair"><canvas></canvas></div><div class="ctl"><button class="btn snd">${t('soundOnOff','OFF')}</button><button class="btn clr">${t('clear')}</button></div><p class="note">${esc(L(it.d))}</p>`,{w:560,st:'Vibecoding',init(el){
+   const cv=el.querySelector('canvas'),x=cv.getContext('2d');cv.width=480;cv.height=270;let snd=false,raf,t=0;
+   const K=[523.25,587.33,659.25,783.99,880,1046.5];
+   const B=Array.from({length:9},()=>({x:Math.random()*480,y:Math.random()*270,vx:(Math.random()-.5)*2,vy:(Math.random()-.5)*2,r:8+Math.random()*16,f:0}));
+   const sb=el.querySelector('.snd');sb.onclick=()=>{snd=!snd;if(snd)ac();sb.textContent=t('soundOnOff',snd?'ON':'OFF');sb.classList.toggle('on',snd)};
+   el.querySelector('.clr').onclick=()=>B.length=0;
+   cv.onpointerdown=e=>{const r=cv.getBoundingClientRect();B.push({x:(e.clientX-r.left)*480/r.width,y:(e.clientY-r.top)*270/r.height,vx:(Math.random()-.5)*3,vy:-1-Math.random()*2,r:6+Math.random()*18,f:1});if(B.length>40)B.shift()};
+   const hit=b=>{b.f=1;if(snd)note(K[Math.floor(b.r)%K.length],'sine',.9,.12)};
+   const loop=()=>{t++;x.fillStyle=P.bg;x.fillRect(0,0,480,270);x.strokeStyle=P.line;x.lineWidth=1;
+    for(let i=0;i<8;i++){x.beginPath();for(let xx=0;xx<=480;xx+=12)x.lineTo(xx,30+i*34+Math.sin(xx*.02+t*.03+i)*6);x.stroke()}
+    for(const b of B){b.x+=b.vx;b.y+=b.vy;b.vy-=.005;
+     if(b.x<b.r||b.x>480-b.r){b.vx*=-1;b.x=Math.max(b.r,Math.min(480-b.r,b.x));hit(b)}
+     if(b.y<b.r||b.y>270-b.r){b.vy*=-1;b.y=Math.max(b.r,Math.min(270-b.r,b.y));hit(b)}
+     x.lineWidth=1.5;x.strokeStyle=b.f>.1?P.ink:P.g2;x.globalAlpha=.08+b.f*.5;x.fillStyle=P.g;x.beginPath();x.arc(b.x,b.y,b.r*(1+b.f*.3),0,7);x.fill();x.globalAlpha=1;x.stroke();
+     x.fillStyle=P.ink;x.fillRect(b.x-b.r*.4,b.y-b.r*.5,2,2);b.f*=.92}
+    raf=requestAnimationFrame(loop)};
+   loop();el.clean.push(()=>cancelAnimationFrame(raf));
+  }});
+ }
+}
+
+/* ===== panel de control ===== */
+function optsHTML(){return `<h2>${t('cpanel')}</h2><h3>${t('language')}</h3><div class="seg" style="flex-wrap:wrap;margin-bottom:22px">${['auto',...LK].map(l=>`<button class="btn ${PREF.lang===l?'on':''}" data-lang="${l}">${l==='auto'?t('auto'):LANGS[l]}</button>`).join('')}</div><h3>Skin</h3><div class="skins">${Object.entries(SKINS).map(([k,n])=>`<button class="sk" data-skin="${k}" aria-pressed="${PREF.skin===k}"><i style="background:${SW[k][0]};--a:${SW[k][1]}"></i>${esc(skN(k))}</button>`).join('')}</div>
+ <h3>${t('desktop')}</h3>
+ <div class="opt"><span>${t('background')}</span><div class="seg">${[['retícula','bg_ret'],['lluvia','bg_rain'],['liso','bg_plain']].map(([v,k])=>`<button class="btn ${PREF.bg===v?'on':''}" data-bg="${v}">${t(k)}</button>`).join('')}</div></div>
+ <div class="opt"><span>${t('glitchF')}</span><button class="btn ${PREF.glitch?'on':''}" data-tg="glitch">${PREF.glitch?'ON':'OFF'}</button></div>
+ <div class="opt"><span>${t('ca')}</span><div class="seg"><button class="btn" data-a="catest">${t('test')}</button><button class="btn ${PREF.ca?'on':''}" data-tg="ca">${PREF.ca?'ON':'OFF'}</button></div></div>
+ <div class="opt"><span>${t('sounds')}</span><button class="btn ${PREF.snd?'on':''}" data-tg="snd">${PREF.snd?'ON':'OFF'}</button></div>
+ <div class="opt"><span>${t('folderView')}</span><div class="seg">${[['iconos','v_icons'],['lista','v_list']].map(([v,k])=>`<button class="btn ${PREF.view===v?'on':''}" data-view="${v}">${t(k)}</button>`).join('')}</div></div>
+ <div class="opt"><span>${t('iconPos')}</span><button class="btn" data-a="arrange">${t('arrange')}</button></div>`}
+function renderOpts(){W.opts.querySelector('.wb').innerHTML=optsHTML()}
+function openOpts(){openWin('opts',t('cpanel'),optsHTML(),{w:490,st:t('savedPrefs'),init(el){
+ el.querySelector('.wb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.lang)return setLang(b.dataset.lang);
+  if(b.dataset.skin)PREF.skin=b.dataset.skin;else if(b.dataset.bg)PREF.bg=b.dataset.bg;else if(b.dataset.tg)PREF[b.dataset.tg]=!PREF[b.dataset.tg];else if(b.dataset.view)PREF.view=b.dataset.view;else return;
+  applyPrefs()})}})}
+
+/* ===== Messenger ===== */
+const BIO=()=>t('bio');
+let SAMPLE=null,aiOff=false,HIST=[];
+(async()=>{try{const w=window.claude;if(w&&w.use)SAMPLE=await w.use('sample')}catch(e){}})();
+const TOOLS=[
+ {name:'abrir_carpeta',description:'Abre una carpeta del portafolio en el escritorio. carpeta: anim (Animación), post (Post Producción), ia (IA), ilus (Ilustración), tres (3D), media (Media Art) o code (Vibecoding).',inputSchema:{type:'object',properties:{carpeta:{type:'string',enum:Object.keys(CATS)}},required:['carpeta']},execute:i=>{if(!CATS[i.carpeta])throw new Error('carpeta inválida');folder(i.carpeta);return'abierta'}},
+ {name:'abrir_proyecto',description:'Abre un proyecto específico. carpeta como en abrir_carpeta, indice empieza en 0 según la lista dada.',inputSchema:{type:'object',properties:{carpeta:{type:'string'},indice:{type:'integer'}},required:['carpeta','indice']},execute:i=>{const c=CATS[i.carpeta];if(!c||!c.items[i.indice])throw new Error('no existe');openItem(i.carpeta,i.indice);return'abierto'}},
+ {name:'cambiar_skin',description:'Cambia la apariencia del escritorio. skin: matrix, ambar, papel, tinta o gameboy.',inputSchema:{type:'object',properties:{skin:{type:'string',enum:Object.keys(SKINS)}},required:['skin']},execute:i=>{if(!SKINS[i.skin])throw new Error('skin inválido');PREF.skin=i.skin;applyPrefs();return'listo'}},
+ {name:'abrir_contacto',description:'Abre la ventana de contacto.',inputSchema:{type:'object',properties:{}},execute:()=>{ACT.contact();return'abierta'}}
+];
+function instr(){return `Eres NAIK_bot, el asistente del portafolio web de Naik, que imita un escritorio retro (NAIK.OS) y conversa en una ventana estilo MSN Messenger.
+Sobre Naik: ${BIO()}
+Portafolio (carpeta: proyectos con índice):
+${Object.entries(CATS).map(([k,c])=>`${k} (${L(c.n)}): `+c.items.map((it,i)=>`[${i}] ${it.t} — ${clx(it.cl)}, ${it.y}, ${it.tools}. ${L(it.d)}`).join(' | ')).join('\n')}
+Contacto: ${MAIL}.
+Idioma de la interfaz: ${LANGS[LANG]}. Reglas: responde en el idioma en que escribe el visitante (si no es claro, en ${LANGS[LANG]}), cercano y breve (máximo 3 frases, sin markdown, sin emoji; puedes usar emoticones de texto como :) o ;) de vez en cuando). Usa las herramientas para abrir carpetas, proyectos, contacto o cambiar el skin cuando ayude. No inventes precios, plazos, clientes ni resultados: para cotizar, invita a escribir al correo. Si no sabes algo, dilo.`}
+function botLocal(q){q=q.toLowerCase();
+ const folder=k=>{if(CATS[k].items.length||k==='media')return openF(k);openF('media');throw {msg:t('b_empty',L(CATS[k].n))}};
+ try{return botLocal2(q,folder)}catch(e){if(e&&e.msg)return e.msg;throw e}}
+const openF=k=>window.__folder(k);
+function botLocal2(q,folder){
+ const has=r=>r.test(q);
+ if(has(/skin|color|tema|theme|gameboy|game boy|ゲームボーイ|皮肤|スキン|ámbar|ambar|naranj|orange/)){const s=has(/game ?boy|ゲームボーイ/)?'gameboy':has(/naranj|ámbar|ambar|orange/)?'ambar':has(/blanco.*negro|papel|white/)?'papel':has(/negro.*blanco|tinta/)?'tinta':has(/verde|matrix|green/)?'matrix':null;if(s){PREF.skin=s;applyPrefs();return t('b_skinDone',skN(s))}openOpts();return t('b_skinOpen')}
+ if(has(/precio|cotiz|contact|correo|mail|trabaj|contrat|price|quote|hire|kontakt|angebot|見積|連絡|报价|联系/)){ACT.contact();return t('b_contact',MAIL)}
+ if(has(/\bia\b|\bai\b|\bki\b|prompt|midjourney|kling|seedance|sora|flux|imagen|image/)){folder('ia');return t('b_ia')}
+ if(has(/anima|アニメ|动画/)){folder('anim');return t('b_anim')}
+ if(has(/post|edici|montaje|edit|schnitt|ポスト|后期/)){folder('post');return t('b_post')}
+ if(has(/ilustra|illustra|dibujo|drawing|pixel art|イラスト|插画/)){folder('ilus');return t('b_ilus')}
+ if(has(/3d|blender|render|modelado|modeling/)){folder('tres');return t('b_tres')}
+ if(has(/media|instala|luz|light|mapping|escenario|stage|led|neon|ネオン|照明|灯光|装置|licht/)){folder('media');return t('b_media')}
+ if(has(/code|vibe|synth|app|program|touch|música|musica|music|musik|音楽|音乐|コード|代码/)){folder('code');return t('b_code')}
+ if(has(/quien|quién|naik|haces|eres|who|wer |誰|谁/))return BIO();
+ if(has(/hola|buenas|hey|wena|qué tal|que tal|hello|\bhi\b|hallo|こんにちは|你好/))return t('b_hello');
+ return t('b_unknown')}
+function openMsn(){openWin('msn','NAIK Messenger',`
+  <div class="mh"><svg viewBox="0 0 16 18"><use href="#mac"/></svg><div><b>NAIK_bot</b><small><span class="dot"></span>${t('online')}</small></div></div>
+  <div class="log" aria-live="polite"></div><div class="typing"></div>
+  <div class="chips">${[1,2,3,4].map(i=>`<button class="btn">${t('chip'+i)}</button>`).join('')}</div>
+  <div class="mtools"><button class="btn bz" style="min-height:30px;padding:3px 8px;font-size:10px">${t('nudge')}</button></div>
+  <form class="mi"><textarea placeholder="${t('msgPh')}" aria-label="${t('message')}" maxlength="500"></textarea><button class="btn">${t('send')}</button></form>`,
+ {w:380,cls:'msn',x:Math.max(4,innerWidth-520),y:60,st:'NAIK Messenger',init(el){
+  const log=el.querySelector('.log'),ty=el.querySelector('.typing'),ta=el.querySelector('textarea'),form=el.querySelector('form');let busy=false;
+  const add=(who,txt,cls)=>{const m=document.createElement('div');m.className='m '+cls;m.innerHTML='<div class="who"></div><div class="tx"></div>';m.firstChild.textContent=t('says',who);m.lastChild.textContent=txt;log.appendChild(m);log.scrollTop=log.scrollHeight;return m};
+  HIST.forEach(h=>add(h.role==='user'?t('you'):'NAIK_bot',h.content,h.role==='user'?'me':'bot'));
+  if(!HIST.length){const g=t('greet');add('NAIK_bot',g,'bot');HIST.push({role:'assistant',content:g})}
+  const send=async q=>{q=q.trim();if(!q||busy)return;busy=true;add(t('you'),q,'me');HIST.push({role:'user',content:q});ta.value='';ty.textContent=t('typing');
+   let r='';
+   if(SAMPLE&&!aiOff){try{const conv=HIST.slice(-12).map(h=>(h.role==='user'?'Visitante: ':'NAIK_bot: ')+h.content).join('\n');
+     const res=await SAMPLE(`${instr()}\n\nConversación:\n${conv}\n\nResponde como NAIK_bot al último mensaje del visitante.`,{tools:TOOLS,modelTier:'quick',cache:false});r=(res.text||'').trim()}
+    catch(e){if(e&&e.code==='not_granted')aiOff=true;r=''}}
+   if(!r){await new Promise(s=>setTimeout(s,500+Math.random()*600));r=botLocal(q)}
+   ty.textContent='';add('NAIK_bot',r,'bot');HIST.push({role:'assistant',content:r});sfx('ping');busy=false};
+  form.onsubmit=e=>{e.preventDefault();send(ta.value)};
+  ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(ta.value)}};
+  el.querySelector('.chips').onclick=e=>{const b=e.target.closest('button');if(b)send(b.textContent)};
+  el.querySelector('.bz').onclick=()=>{el.classList.remove('buzz');void el.offsetWidth;el.classList.add('buzz');sfx('buzz');add(t('you'),t('nudgeSent'),'me');
+   setTimeout(()=>{el.classList.remove('buzz');void el.offsetWidth;el.classList.add('buzz');sfx('buzz');add('NAIK_bot',t('nudgeBack'),'bot')},1400)};
+  if(!touch)ta.focus();
+ }})}
+function toast(){if(W.msn)return;const tst=document.createElement('div');tst.className='toast';tst.innerHTML='<svg viewBox="0 0 16 14"><use href="#chat"/></svg><div><b>NAIK_bot</b>'+esc(t('signedIn'))+'</div>';document.body.appendChild(tst);sfx('ping');
+ tst.onclick=()=>{tst.remove();openMsn()};setTimeout(()=>tst.remove(),7000)}
+
+/* ===== acciones ===== */
+const ACT={
+ me:()=>openWin('me',t('meIco'),`<h2>${t('meHi')}</h2><p>${esc(BIO())}</p><p class="note">${t('meNote')}</p>`,{w:460,x:Math.max(24,innerWidth/2-230),y:170,st:t('plain')}),
+ contact:()=>openWin('contact',t('contact'),`<h2>${t('talk')}</h2><dl class="meta"><dt>${t('email')}</dt><dd>${MAIL}</dd><dt>Instagram</dt><dd>@naik</dd><dt>${t('base')}</dt><dd>${t('city')}</dd></dl><button class="btn" data-a="copymail" style="margin-top:16px">${t('copyBtn')}</button><p class="note" style="margin-top:10px">${t('sampleNote')}</p>`,{w:400}),
+ about:()=>openWin('about',t('aboutT'),`<div style="text-align:center"><svg style="width:56px;height:63px"><use href="#mac"/></svg><h2>NAIK.OS 3.0</h2><p style="margin-inline:auto">${t('aboutBody')}<br>Skin: ${esc(skN(PREF.skin))}<br>${t('language')}: ${LANGS[LANG]}</p><p class="note" style="margin-inline:auto">${t('madeWith')}</p></div>`,{w:340}),
+ trash:()=>openWin('trash',t('trash'),`<div class="grid">${TRASH.map((x,i)=>icoHTML('vid',x.t,`data-tr="${i}"`)).join('')}</div><p class="note" style="margin-top:12px">${t('trashNote')}</p><button class="btn" data-a="empty">${t('emptyBtn')}</button>`,{w:420,st:t('items',TRASH.length)}),
+ empty:()=>dialog(t('emptyErr'),'Error -43'),
+ help:()=>openWin('help',t('help'),`<h2>${t('howto')}</h2><dl class="meta">${[['h_open','h_openD'],['h_move','h_moveD'],['h_shade','h_shadeD'],['h_close','h_closeD'],['h_sel','h_selD'],['h_menu','h_menuD'],['Skin','h_skinD'],['language','h_langD'],['viewerT','h_viewerD'],['player','h_playerD']].map(([a,b])=>`<dt>${t(a)}</dt><dd>${t(b)}</dd>`).join('')}</dl>`,{w:460}),
+ opts:openOpts,msn:openMsn,player:()=>openPlayer(0),viewer:()=>openViewer(null,null,0),
+ selall:()=>$$('#icons .ico').forEach(b=>b.classList.add('sel')),
+ copymail:()=>{navigator.clipboard?.writeText(MAIL).then(()=>dialog(t('copied',MAIL))).catch(()=>dialog(MAIL,t('email')))},
+ arrange:()=>placeIcons(true),
+ tile:()=>Object.values(W).forEach((w,i)=>{w.style.left=(130+i*30)+'px';w.style.top=(46+i*30)+'px';focus(w)}),
+ closeall:()=>Object.keys(W).forEach(closeWin),
+ closefront:()=>{const f=$('.win.front');f&&closeWin(f.dataset.id)},
+ restart:()=>{ACT.closeall();boot()},
+ shutdown:()=>{ACT.closeall();const o=document.createElement('div');o.id='off';o.innerHTML='<p>'+t('off1')+'</p><p style="color:var(--dim)">'+esc(t('off2'))+'</p>';document.body.appendChild(o);o.onclick=()=>{o.remove();boot()}}
+};
+function run(a){if(a.startsWith('f:'))folder(a.slice(2));else if(a.startsWith('w:')){const w=W[a.slice(2)];w&&focus(w)}else if(a.startsWith('view:')){PREF.view=a.slice(5);applyPrefs()}else ACT[a]&&ACT[a]()}
+
+/* menús dinámicos */
+const MENUS={
+ mA:()=>`<button data-a="about">${t('about')}</button><hr><button data-a="opts">${t('cpanel')}…</button><button data-a="msn">NAIK Messenger</button>`,
+ mE:()=>`<button disabled>${t('undo')} <kbd>⌘Z</kbd></button><hr><button data-a="selall">${t('selall')}</button><button data-a="copymail">${t('copymail')}</button>`,
+ mH:()=>`<button data-a="help">${t('helpOS')}</button><button data-a="msn">${t('askbot')}</button>`,
+ ctx:()=>`<button data-a="opts">${t('chskin')}</button><button data-a="arrange">${t('arrIcons')}</button><button data-a="tile">${t('tile')}</button><hr><button data-a="msn">NAIK Messenger</button><button data-a="about">${t('aboutT')}</button>`,
+ mL:()=>`<button data-a="lang:auto">${PREF.lang==='auto'?'✓ ':'  '}${t('autoDet',LANGS[detectLang()])}</button><hr>${LK.map(l=>`<button data-a="lang:${l}">${PREF.lang===l?'✓ ':'  '}${LANGS[l]}</button>`).join('')}`,
+ mF:()=>`${Object.entries(CATS).map(([k,c])=>`<button data-a="f:${k}">${esc(t('openX',L(c.n)))}</button>`).join('')}<hr><button data-a="player">${t('player')}</button><button data-a="viewer">${t('viewer')}</button><hr><button data-a="opts">${t('options')} <kbd>⌘,</kbd></button><button data-a="closefront" ${Object.keys(W).length?'':'disabled'}>${t('closewin')} <kbd>Esc</kbd></button><hr><button data-a="restart">${t('restart')}</button><button data-a="shutdown">${t('shutdown')}</button>`,
+ mV:()=>`<button data-a="view:iconos">${PREF.view==='iconos'?'✓ ':'  '}${t('asIcons')}</button><button data-a="view:lista">${PREF.view==='lista'?'✓ ':'  '}${t('asList')}</button><hr>${Object.keys(SKINS).map(k=>`<button data-a="skin:${k}">${PREF.skin===k?'✓ ':'  '}${esc(skN(k))}</button>`).join('')}`,
+ mW:()=>{const ws=Object.values(W);return(ws.length?ws.map(w=>`<button data-a="w:${esc(w.dataset.id)}">${w.classList.contains('front')?'✓ ':'  '}${esc(w.title2)}</button>`).join(''):`<button disabled>${t('nowin')}</button>`)+`<hr><button data-a="tile">${t('tile')}</button><button data-a="closeall">${t('closeall')}</button>`}
+};
+const run0=run;run=a=>{if(a.startsWith('skin:')){PREF.skin=a.slice(5);applyPrefs()}else if(a.startsWith('lang:'))setLang(a.slice(5));else run0(a)};
+
+/* ===== aplicar idioma ===== */
+function renderChrome(){
+ document.documentElement.lang=LANG;
+ $$('#bar [data-l]').forEach(b=>b.textContent=t(b.dataset.l));
+ $('#langBtn').textContent=LANG.toUpperCase();$('#langBtn').setAttribute('aria-label',t('language'));
+ $('.sig .sm').innerHTML=`<b>${esc(t('sig1'))}</b>${esc([CATS.anim,CATS.post,CATS.ia].map(c=>L(c.n)).join(' · '))}<br>${esc([L(CATS.ilus.n),'3D',L(CATS.media.n),t('code')].join(' · '))}<br>${esc(t('city'))} — 36°49′S 73°03′W`;
+ $('#trashLbl').textContent=t('trash');
+ renderIcons();placeIcons();
+ const bp=$('#boot p');if(bp)bp.textContent=t('booting');
+ clk();
+}
+function setLang(l){
+ PREF.lang=l;LANG=l==='auto'?detectLang():l;LS.set('pref3',PREF);
+ const st=Object.values(W).map(w=>({id:w.dataset.id,l:w.style.left,tp:w.style.top,w:w.style.width,f:w.classList.contains('front'),sh:w.classList.contains('shade'),vi:w.dataset.id==='viewer'&&VAPI?VAPI.idx():0,pi:w.dataset.id==='player'&&PAPI?PAPI.idx():0}));
+ ACT.closeall();renderChrome();
+ let front=null;
+ st.forEach(s=>{const id=s.id;
+  if(id.startsWith('f:'))folder(id.slice(2));else if(id.startsWith('i:')){const[,k,i]=id.split(':');openItem(k,+i)}
+  else if(id==='viewer')openViewer(null,null,s.vi);else if(id==='player')openPlayer(s.pi);else if(ACT[id])ACT[id]();else return;
+  const w=W[id];if(!w)return;w.style.left=s.l;w.style.top=s.tp;w.style.width=s.w;fitH(w);if(s.sh)w.classList.add('shade');if(s.f)front=w});
+ if(front)focus(front);
+}
+
+/* ===== eventos ===== */
+const closeMenus=except=>{$$('.drop').forEach(d=>d!==except&&d.classList.remove('on'));$$('#bar button[data-m]').forEach(b=>b.dataset.m!==except?.id&&b.setAttribute('aria-expanded','false'))};
+const launch=b=>{if(b.dataset.open)run(b.dataset.open);else if(b.dataset.it){const[k,i]=b.dataset.it.split(':');openItem(k,+i)}else if(b.dataset.tr){const x=TRASH[b.dataset.tr],id='tr'+b.dataset.tr;if(W[id])return focus(W[id]);const el=openWin(id,x.t,`<div class="scr"><canvas></canvas></div><p style="margin-top:10px">${esc(t(x.d))}</p>`,{w:420});preview(el.querySelector('canvas'),+b.dataset.tr,'ERROR 404',el)}};
+let suppress=false;
+document.addEventListener('click',e=>{
+ if(suppress){suppress=false;return}
+ const m=e.target.closest('#bar button[data-m]');
+ if(m){const d=$('#'+m.dataset.m);closeMenus(d);if(MENUS[m.dataset.m])d.innerHTML=MENUS[m.dataset.m]();const r=m.getBoundingClientRect();d.style.left=Math.max(0,Math.min(r.left,innerWidth-250))+'px';d.style.top='28px';const o=d.classList.toggle('on');m.setAttribute('aria-expanded',o);return}
+ closeMenus();
+ const a=e.target.closest('[data-a]');if(a&&!a.disabled){run(a.dataset.a);return}
+ const b=e.target.closest('.ico,.li,.card');
+ if(!e.shiftKey)$$('.ico.sel,.li.sel,.card.sel').forEach(x=>x!==b&&x.classList.remove('sel'));
+ if(b){b.classList.add('sel');if(touch||e.detail===0)launch(b)}
+});
+document.addEventListener('dblclick',e=>{const b=e.target.closest('.ico,.li,.card');if(b&&!touch)launch(b)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('.dlg'))return $('.dlg').remove();if($('.drop.on'))return closeMenus();ACT.closefront()}
+ if(e.key==='Enter'&&e.target.matches('.li'))launch(e.target);
+ if(e.target.matches('input:not([type=range]),textarea'))return;const f=$('.win.front'),id=f&&f.dataset.id;
+ if(id==='viewer'&&VAPI&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();(e.key==='ArrowLeft'?VAPI.prev:VAPI.next)()}
+ if(id==='player'&&PAPI){if(e.key===' '){e.preventDefault();PAPI.toggle()}else if(e.key==='ArrowRight'){e.preventDefault();PAPI.next()}else if(e.key==='ArrowLeft'){e.preventDefault();PAPI.prev()}}});
+$('#desk').addEventListener('contextmenu',e=>{if(e.target.closest('.win'))return;e.preventDefault();const d=$('#ctx');closeMenus(d);d.innerHTML=MENUS.ctx();d.style.left=Math.min(e.clientX,innerWidth-240)+'px';d.style.top=Math.min(e.clientY,innerHeight-220)+'px';d.classList.add('on')});
+
+/* arrastrar íconos y selección por rectángulo */
+let dr=null;
+$('#icons').addEventListener('pointerdown',e=>{const b=e.target.closest('.ico');if(!b||innerWidth<=700||e.button)return;dr={b,sx:e.clientX,sy:e.clientY,ox:b.offsetLeft,oy:b.offsetTop,moved:false};b.setPointerCapture(e.pointerId)});
+$('#icons').addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.sx,dy=e.clientY-dr.sy;if(!dr.moved&&Math.hypot(dx,dy)<5)return;dr.moved=true;
+ dr.b.style.left=Math.max(0,Math.min(innerWidth-104,dr.ox+dx))+'px';dr.b.style.top=Math.max(0,Math.min(innerHeight-120,dr.oy+dy))+'px'});
+$('#icons').addEventListener('pointerup',()=>{if(dr&&dr.moved){POS[dr.b.dataset.open]={x:dr.b.offsetLeft,y:dr.b.offsetTop};LS.set('pos3',POS);suppress=true;setTimeout(()=>suppress=false,0)}dr=null});
+let mq=null;
+$('#desk').addEventListener('pointerdown',e=>{if(e.target!==$('#desk')&&e.target!==$('#icons')||e.button)return;if(!e.shiftKey)$$('.ico.sel').forEach(x=>x.classList.remove('sel'));closeMenus();const d=document.createElement('div');d.className='marq';$('#desk').appendChild(d);mq={d,x:e.clientX,y:e.clientY,m:false};$('#desk').setPointerCapture(e.pointerId)});
+$('#desk').addEventListener('pointermove',e=>{if(!mq)return;mq.m=true;const l=Math.min(mq.x,e.clientX),t=Math.min(mq.y,e.clientY),w=Math.abs(e.clientX-mq.x),h=Math.abs(e.clientY-mq.y);Object.assign(mq.d.style,{left:l+'px',top:t+'px',width:w+'px',height:h+'px'});
+ $$('#icons .ico,#trashIco').forEach(b=>{const r=b.getBoundingClientRect();b.classList.toggle('sel',r.right>l&&r.left<l+w&&r.bottom>t&&r.top<t+h)})});
+$('#desk').addEventListener('pointerup',()=>{if(mq){mq.d.remove();if(mq.m){suppress=true;setTimeout(()=>suppress=false,0)}mq=null}});
+
+/* el escritorio nunca se desplaza */
+$('#desk').addEventListener('scroll',e=>{e.target.scrollTop=0;e.target.scrollLeft=0});
+/* reloj, glitch, lluvia */
+function clk(){$('#clock').textContent=new Date().toLocaleTimeString(LOC[LANG],{hour:'2-digit',minute:'2-digit'})}setInterval(clk,10000);
+const glitch=()=>{const fs=$$('.win[data-id^="f:"]');if(PREF.glitch&&!RM&&!document.hidden&&fs.length){const w=fs[Math.floor(Math.random()*fs.length)];w.classList.add('gl');setTimeout(()=>w.classList.remove('gl'),150)}setTimeout(glitch,14000+Math.random()*16000)};setTimeout(glitch,9000);
+{const c=$('#rain'),x=c.getContext('2d');let cols=[];const fs=16,ch='01アイウエオカキクケコサシスセソ<>/{}=';
+ const rs=()=>{c.width=innerWidth;c.height=innerHeight;cols=Array.from({length:Math.ceil(innerWidth/fs)},()=>Math.random()*-60)};rs();addEventListener('resize',rs);
+ if(!RM)setInterval(()=>{if(document.hidden||c.style.display==='none')return;x.globalAlpha=.12;x.fillStyle=P.bg;x.fillRect(0,0,c.width,c.height);x.globalAlpha=1;x.fillStyle=P.g;x.font=fs+'px "Share Tech Mono"';
+  cols.forEach((y,i)=>{if(y>0)x.fillText(ch[Math.floor(Math.random()*ch.length)],i*fs,y*fs);cols[i]=y*fs>c.height&&Math.random()>.97?0:y+1})},90)}
+
+/* aberración cromática ocasional */
+function pulseCA(){if(RM)return;const r=$('#caR'),b=$('#caB'),seq=[2,5,-3,6,3,-2,1];let i=0;document.documentElement.classList.add('ca');
+ const st=()=>{if(i>=seq.length){document.documentElement.classList.remove('ca');return}const v=seq[i++];r.setAttribute('dx',-v);b.setAttribute('dx',v);r.setAttribute('dy',Math.abs(v)>4?1:0);b.setAttribute('dy',Math.abs(v)>4?-1:0);setTimeout(st,55)};st()}
+ACT.catest=pulseCA;
+const caLoop=()=>{if(PREF.ca&&!document.hidden&&!$('#boot'))pulseCA();setTimeout(caLoop,18000+Math.random()*25000)};setTimeout(caLoop,7000);
+
+/* arranque */
+function boot(){let b=$('#boot');if(!b){b=document.createElement('div');b.id='boot';b.innerHTML='<div class="bn">NAIK</div><div class="lb"><i></i></div><p>'+esc(t('booting'))+'</p>';document.body.appendChild(b)}
+ const end=()=>{if(!b.isConnected)return;b.remove();setTimeout(toast,2500)};b.onclick=end;setTimeout(end,RM?0:1900)}
+applyPrefs();renderChrome();boot();
+}
+</script>
+</body>
+</html>
